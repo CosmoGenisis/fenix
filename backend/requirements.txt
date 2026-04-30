@@ -1,0 +1,61 @@
+# backend/requirements.txt
+
+fastapi==0.104.1
+uvicorn==0.24.0
+python-multipart==0.0.6
+
+# Data processing
+pandas==2.2.3
+numpy==2.2.6
+openpyxl==3.1.5
+xlrd==2.0.1
+pyarrow==18.1.0
+chardet==5.2.0
+python-magic-bin==0.4.14
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+babel==2.13.1
+
+# Text matching
+rapidfuzz==3.14.5
+
+# Machine learning & stats
+scikit-learn==1.6.1
+joblib==1.4.2
+statsmodels==0.14.6
+
+# HTTP client
+requests==2.31.0
+httpx==0.25.2
+
+# Cache & async task queue
+redis==5.0.1
+celery==5.3.4
+
+# Database
+supabase==2.3.5
+python-dotenv==1.0.0
+
+# Text cleaning
+ftfy==6.1.1
+
+# OCR
+paddleocr==2.7.0.3
+paddlepaddle==3.0.0
+
+# Image processing
+Pillow==12.2.0
+opencv-python==4.6.0.66
+
+# Date/Time parsing
+dateparser==1.1.8
+
+# Logging & debugging
+colorama==0.4.6
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0

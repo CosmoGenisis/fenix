@@ -1,0 +1,92 @@
+# Training labels for ML categorization model
+description,category
+swiggy order,Food & Dining
+zomato delivery,Food & Dining
+blinkit quick order,Food & Dining
+dunzo service,Food & Dining
+starbucks coffee,Food & Dining
+uber ride,Transport
+ola cab,Transport
+rapido bike,Transport
+irctc railway,Transport
+indigo flight,Transport
+spicejet airline,Transport
+makemytrip booking,Transport
+redbus ticket,Transport
+aws invoice,Cloud Infra
+azure subscription,Cloud Infra
+gcp billing,Cloud Infra
+digitalocean droplet,Cloud Infra
+cloudflare cdn,Cloud Infra
+vercel deployment,Cloud Infra
+heroku app,Cloud Infra
+zoom license,Software & SaaS
+slack workspace,Software & SaaS
+notion subscription,Software & SaaS
+github pro,Software & SaaS
+figma design,Software & SaaS
+jira license,Software & SaaS
+microsoft 365,Software & SaaS
+adobe creative,Software & SaaS
+canva pro,Software & SaaS
+dropbox storage,Software & SaaS
+salary transfer,Payroll
+monthly wages,Payroll
+employee reimbursement,Payroll
+netflix premium,Subscriptions
+spotify music,Subscriptions
+hotstar streaming,Subscriptions
+prime video,Subscriptions
+youtube premium,Subscriptions
+icloud storage,Subscriptions
+zee5 subscription,Subscriptions
+sony liv streaming,Subscriptions
+bescom electricity,Utilities
+bses power bill,Utilities
+tata power charge,Utilities
+electricity payment,Utilities
+water bill payment,Utilities
+jio broadband,Utilities
+airtel mobile,Utilities
+vi operator,Utilities
+bsnl connection,Utilities
+internet bill,Utilities
+broadband charge,Utilities
+staples office,Office Supplies
+paper purchase,Office Supplies
+stationery order,Office Supplies
+printer supplies,Office Supplies
+ink cartridge,Office Supplies
+office furniture,Office Supplies
+facebook ads,Marketing
+google ads,Marketing
+meta advertising,Marketing
+instagram campaign,Marketing
+linkedin ads,Marketing
+advertising spend,Marketing
+campaign management,Marketing
+hotel booking,Travel & Hotels
+airbnb stay,Travel & Hotels
+oyo rooms,Travel & Hotels
+treebo hotel,Travel & Hotels
+booking.com reservation,Travel & Hotels
+expedia travel,Travel & Hotels
+travel agency,Travel & Hotels
+flight booking,Travel & Hotels
+airline ticket,Travel & Hotels
+apollo pharmacy,Healthcare
+medplus medicine,Healthcare
+netmeds drugs,Healthcare
+hospital bill,Healthcare
+doctor consultation,Healthcare
+clinic visit,Healthcare
+diagnostic test,Healthcare
+lab charges,Healthcare
+medical supplies,Healthcare
+bank processing fee,Banking & Fees
+bank charge,Banking & Fees
+gst payment,Banking & Fees
+tds deduction,Banking & Fees
+tax payment,Banking & Fees
+loan emi,Banking & Fees
+insurance premium,Banking & Fees

@@ -1,0 +1,449 @@
+﻿Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: fastapi==0.104.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 3)) (0.104.1)
+Requirement already satisfied: uvicorn==0.24.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 4)) (0.24.0)
+Requirement already satisfied: python-multipart==0.0.6 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 5)) (0.0.6)
+Requirement already satisfied: pandas==2.2.3 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 8)) (2.2.3)
+Requirement already satisfied: numpy==2.2.6 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 9)) (2.2.6)
+Requirement already satisfied: openpyxl==3.1.5 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 10)) (3.1.5)
+Requirement already satisfied: xlrd==2.0.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 11)) (2.0.1)
+Requirement already satisfied: pyarrow==18.1.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 12)) (18.1.0)
+Requirement already satisfied: chardet==5.2.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 13)) (5.2.0)
+Requirement already satisfied: python-magic-bin==0.4.14 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 14)) (0.4.14)
+Requirement already satisfied: python-dateutil==2.8.2 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 17)) (2.8.2)
+Collecting pytz==2023.3 (from -r requirements.txt (line 18))
+  Using cached pytz-2023.3-py2.py3-none-any.whl.metadata (22 kB)
+Requirement already satisfied: babel==2.13.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 19)) (2.13.1)
+Requirement already satisfied: rapidfuzz==3.14.5 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 22)) (3.14.5)
+Requirement already satisfied: scikit-learn==1.6.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 25)) (1.6.1)
+Requirement already satisfied: joblib==1.4.2 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 26)) (1.4.2)
+Requirement already satisfied: statsmodels==0.14.6 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 27)) (0.14.6)
+Requirement already satisfied: requests==2.31.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 30)) (2.31.0)
+Requirement already satisfied: httpx==0.25.2 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 31)) (0.25.2)
+Requirement already satisfied: redis==5.0.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 34)) (5.0.1)
+Requirement already satisfied: celery==5.3.4 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 35)) (5.3.4)
+Requirement already satisfied: supabase==2.3.5 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 38)) (2.3.5)
+Requirement already satisfied: python-dotenv==1.0.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 39)) (1.0.0)
+Requirement already satisfied: ftfy==6.1.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 42)) (6.1.1)
+Collecting paddleocr==2.7.0.3 (from -r requirements.txt (line 45))
+  Using cached paddleocr-2.7.0.3-py3-none-any.whl.metadata (26 kB)
+Collecting paddlepaddle==3.0.0 (from -r requirements.txt (line 46))
+  Using cached paddlepaddle-3.0.0-cp313-cp313-win_amd64.whl.metadata (8.8 kB)
+Requirement already satisfied: Pillow==12.2.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 49)) (12.2.0)
+Collecting opencv-python==4.6.0.66 (from -r requirements.txt (line 50))
+  Using cached opencv_python-4.6.0.66-cp36-abi3-win_amd64.whl.metadata (18 kB)
+Requirement already satisfied: reportlab==4.0.7 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 53)) (4.0.7)
+Requirement already satisfied: weasyprint==60.2 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 54)) (60.2)
+Collecting pdfplumber==0.10.3 (from -r requirements.txt (line 55))
+  Using cached pdfplumber-0.10.3-py3-none-any.whl.metadata (38 kB)
+Collecting dateparser==1.1.8 (from -r requirements.txt (line 58))
+  Using cached dateparser-1.1.8-py2.py3-none-any.whl.metadata (27 kB)
+Requirement already satisfied: colorama==0.4.6 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 61)) (0.4.6)
+Requirement already satisfied: pytest==7.4.3 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 64)) (7.4.3)
+Requirement already satisfied: pytest-asyncio==0.21.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from -r requirements.txt (line 65)) (0.21.1)
+Collecting pytest-cov==4.1.0 (from -r requirements.txt (line 66))
+  Using cached pytest_cov-4.1.0-py3-none-any.whl.metadata (26 kB)
+Requirement already satisfied: anyio<4.0.0,>=3.7.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from fastapi==0.104.1->-r requirements.txt (line 3)) (3.7.1)
+Requirement already satisfied: pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 in c:\users\quick\appdata\roaming\python\python313\site-packages (from fastapi==0.104.1->-r requirements.txt (line 3)) (2.9.2)
+Requirement already satisfied: starlette<0.28.0,>=0.27.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from fastapi==0.104.1->-r requirements.txt (line 3)) (0.27.0)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from fastapi==0.104.1->-r requirements.txt (line 3)) (4.14.0)
+Requirement already satisfied: click>=7.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from uvicorn==0.24.0->-r requirements.txt (line 4)) (8.2.1)
+Requirement already satisfied: h11>=0.8 in c:\users\quick\appdata\roaming\python\python313\site-packages (from uvicorn==0.24.0->-r requirements.txt (line 4)) (0.16.0)
+Requirement already satisfied: tzdata>=2022.7 in c:\users\quick\appdata\roaming\python\python313\site-packages (from pandas==2.2.3->-r requirements.txt (line 8)) (2025.2)
+Requirement already satisfied: et-xmlfile in c:\users\quick\appdata\roaming\python\python313\site-packages (from openpyxl==3.1.5->-r requirements.txt (line 10)) (2.0.0)
+Requirement already satisfied: six>=1.5 in c:\users\quick\appdata\roaming\python\python313\site-packages (from python-dateutil==2.8.2->-r requirements.txt (line 17)) (1.17.0)
+Requirement already satisfied: setuptools in c:\users\quick\appdata\roaming\python\python313\site-packages (from babel==2.13.1->-r requirements.txt (line 19)) (82.0.1)
+Requirement already satisfied: scipy>=1.6.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from scikit-learn==1.6.1->-r requirements.txt (line 25)) (1.16.0)
+Requirement already satisfied: threadpoolctl>=3.1.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from scikit-learn==1.6.1->-r requirements.txt (line 25)) (3.6.0)
+Requirement already satisfied: patsy>=0.5.6 in c:\users\quick\appdata\roaming\python\python313\site-packages (from statsmodels==0.14.6->-r requirements.txt (line 27)) (1.0.2)
+Requirement already satisfied: packaging>=21.3 in c:\users\quick\appdata\roaming\python\python313\site-packages (from statsmodels==0.14.6->-r requirements.txt (line 27)) (25.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\quick\appdata\roaming\python\python313\site-packages (from requests==2.31.0->-r requirements.txt (line 30)) (3.4.6)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\quick\appdata\roaming\python\python313\site-packages (from requests==2.31.0->-r requirements.txt (line 30)) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from requests==2.31.0->-r requirements.txt (line 30)) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\quick\appdata\roaming\python\python313\site-packages (from requests==2.31.0->-r requirements.txt (line 30)) (2026.2.25)
+Requirement already satisfied: httpcore==1.* in c:\users\quick\appdata\roaming\python\python313\site-packages (from httpx==0.25.2->-r requirements.txt (line 31)) (1.0.9)
+Requirement already satisfied: sniffio in c:\users\quick\appdata\roaming\python\python313\site-packages (from httpx==0.25.2->-r requirements.txt (line 31)) (1.3.1)
+Requirement already satisfied: billiard<5.0,>=4.1.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from celery==5.3.4->-r requirements.txt (line 35)) (4.2.4)
+Requirement already satisfied: kombu<6.0,>=5.3.2 in c:\users\quick\appdata\roaming\python\python313\site-packages (from celery==5.3.4->-r requirements.txt (line 35)) (5.6.2)
+Requirement already satisfied: vine<6.0,>=5.0.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from celery==5.3.4->-r requirements.txt (line 35)) (5.1.0)
+Requirement already satisfied: click-didyoumean>=0.3.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from celery==5.3.4->-r requirements.txt (line 35)) (0.3.1)
+Requirement already satisfied: click-repl>=0.2.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from celery==5.3.4->-r requirements.txt (line 35)) (0.3.0)
+Requirement already satisfied: click-plugins>=1.1.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from celery==5.3.4->-r requirements.txt (line 35)) (1.1.1.2)
+Requirement already satisfied: gotrue<3.0,>=1.3 in c:\users\quick\appdata\roaming\python\python313\site-packages (from supabase==2.3.5->-r requirements.txt (line 38)) (2.9.1)
+Requirement already satisfied: postgrest<0.16.0,>=0.10.8 in c:\users\quick\appdata\roaming\python\python313\site-packages (from supabase==2.3.5->-r requirements.txt (line 38)) (0.15.1)
+Requirement already satisfied: realtime<2.0.0,>=1.0.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from supabase==2.3.5->-r requirements.txt (line 38)) (1.0.6)
+Requirement already satisfied: storage3<0.8.0,>=0.5.3 in c:\users\quick\appdata\roaming\python\python313\site-packages (from supabase==2.3.5->-r requirements.txt (line 38)) (0.7.7)
+Requirement already satisfied: supafunc<0.4.0,>=0.3.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from supabase==2.3.5->-r requirements.txt (line 38)) (0.3.3)
+Requirement already satisfied: wcwidth>=0.2.5 in c:\users\quick\appdata\roaming\python\python313\site-packages (from ftfy==6.1.1->-r requirements.txt (line 42)) (0.6.0)
+Requirement already satisfied: shapely in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddleocr==2.7.0.3->-r requirements.txt (line 45)) (2.1.2)
+Collecting scikit-image (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached scikit_image-0.26.0-cp313-cp313-win_amd64.whl.metadata (15 kB)
+Collecting imgaug (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached imgaug-0.4.0-py2.py3-none-any.whl.metadata (1.8 kB)
+Requirement already satisfied: pyclipper in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddleocr==2.7.0.3->-r requirements.txt (line 45)) (1.4.0)
+Collecting lmdb (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached lmdb-2.2.0-cp313-cp313-win_amd64.whl.metadata (1.2 kB)
+Requirement already satisfied: tqdm in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddleocr==2.7.0.3->-r requirements.txt (line 45)) (4.67.3)
+Collecting visualdl (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached visualdl-2.5.3-py3-none-any.whl.metadata (25 kB)
+Collecting opencv-contrib-python<=4.6.0.66 (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached opencv_contrib_python-4.6.0.66-cp36-abi3-win_amd64.whl.metadata (18 kB)
+Collecting cython (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached cython-3.2.4-cp313-cp313-win_amd64.whl.metadata (7.7 kB)
+Requirement already satisfied: lxml in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddleocr==2.7.0.3->-r requirements.txt (line 45)) (6.0.2)
+Collecting premailer (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached premailer-3.10.0-py2.py3-none-any.whl.metadata (15 kB)
+Collecting attrdict (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached attrdict-2.0.1-py2.py3-none-any.whl.metadata (6.7 kB)
+Collecting PyMuPDF<1.21.0 (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached PyMuPDF-1.20.2.tar.gz (90.4 MB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: pyyaml in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddleocr==2.7.0.3->-r requirements.txt (line 45)) (6.0.2)
+Collecting python-docx (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached python_docx-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting beautifulsoup4 (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached beautifulsoup4-4.14.3-py3-none-any.whl.metadata (3.8 kB)
+Requirement already satisfied: fonttools>=4.24.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddleocr==2.7.0.3->-r requirements.txt (line 45)) (4.58.4)
+Collecting fire>=0.3.0 (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached fire-0.7.1-py3-none-any.whl.metadata (5.8 kB)
+Collecting pdf2docx (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached pdf2docx-0.5.12-py3-none-any.whl.metadata (2.3 kB)
+Requirement already satisfied: protobuf>=3.20.2 in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddlepaddle==3.0.0->-r requirements.txt (line 46)) (5.29.6)
+Collecting decorator (from paddlepaddle==3.0.0->-r requirements.txt (line 46))
+  Using cached decorator-5.2.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting astor (from paddlepaddle==3.0.0->-r requirements.txt (line 46))
+  Using cached astor-0.8.1-py2.py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: opt-einsum==3.3.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddlepaddle==3.0.0->-r requirements.txt (line 46)) (3.3.0)
+Requirement already satisfied: networkx in c:\users\quick\appdata\roaming\python\python313\site-packages (from paddlepaddle==3.0.0->-r requirements.txt (line 46)) (3.6.1)
+Requirement already satisfied: pydyf>=0.8.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from weasyprint==60.2->-r requirements.txt (line 54)) (0.12.1)
+Requirement already satisfied: cffi>=0.6 in c:\users\quick\appdata\roaming\python\python313\site-packages (from weasyprint==60.2->-r requirements.txt (line 54)) (2.0.0)
+Requirement already satisfied: html5lib>=1.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from weasyprint==60.2->-r requirements.txt (line 54)) (1.1)
+Requirement already satisfied: tinycss2>=1.0.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from weasyprint==60.2->-r requirements.txt (line 54)) (1.5.1)
+Requirement already satisfied: cssselect2>=0.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from weasyprint==60.2->-r requirements.txt (line 54)) (0.9.0)
+Requirement already satisfied: Pyphen>=0.9.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from weasyprint==60.2->-r requirements.txt (line 54)) (0.17.2)
+Collecting pdfminer.six==20221105 (from pdfplumber==0.10.3->-r requirements.txt (line 55))
+  Using cached pdfminer.six-20221105-py3-none-any.whl.metadata (4.0 kB)
+Requirement already satisfied: pypdfium2>=4.18.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from pdfplumber==0.10.3->-r requirements.txt (line 55)) (5.7.1)
+Requirement already satisfied: regex!=2019.02.19,!=2021.8.27 in c:\users\quick\appdata\roaming\python\python313\site-packages (from dateparser==1.1.8->-r requirements.txt (line 58)) (2026.4.4)
+Requirement already satisfied: tzlocal in c:\users\quick\appdata\roaming\python\python313\site-packages (from dateparser==1.1.8->-r requirements.txt (line 58)) (5.3.1)
+Requirement already satisfied: iniconfig in c:\users\quick\appdata\roaming\python\python313\site-packages (from pytest==7.4.3->-r requirements.txt (line 64)) (2.3.0)
+Requirement already satisfied: pluggy<2.0,>=0.12 in c:\users\quick\appdata\roaming\python\python313\site-packages (from pytest==7.4.3->-r requirements.txt (line 64)) (1.6.0)
+Collecting coverage>=5.2.1 (from coverage[toml]>=5.2.1->pytest-cov==4.1.0->-r requirements.txt (line 66))
+  Using cached coverage-7.13.5-cp313-cp313-win_amd64.whl.metadata (8.7 kB)
+Requirement already satisfied: cryptography>=36.0.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from pdfminer.six==20221105->pdfplumber==0.10.3->-r requirements.txt (line 55)) (46.0.6)
+Requirement already satisfied: h2<5,>=3 in c:\users\quick\appdata\roaming\python\python313\site-packages (from httpx[http2]<0.28,>=0.24->gotrue<3.0,>=1.3->supabase==2.3.5->-r requirements.txt (line 38)) (4.3.0)
+Requirement already satisfied: hyperframe<7,>=6.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from h2<5,>=3->httpx[http2]<0.28,>=0.24->gotrue<3.0,>=1.3->supabase==2.3.5->-r requirements.txt (line 38)) (6.1.0)
+Requirement already satisfied: hpack<5,>=4.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from h2<5,>=3->httpx[http2]<0.28,>=0.24->gotrue<3.0,>=1.3->supabase==2.3.5->-r requirements.txt (line 38)) (4.1.0)
+Requirement already satisfied: amqp<6.0.0,>=5.1.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from kombu<6.0,>=5.3.2->celery==5.3.4->-r requirements.txt (line 35)) (5.3.1)
+Requirement already satisfied: deprecation<3.0.0,>=2.1.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from postgrest<0.16.0,>=0.10.8->supabase==2.3.5->-r requirements.txt (line 38)) (2.1.0)
+Requirement already satisfied: strenum<0.5.0,>=0.4.9 in c:\users\quick\appdata\roaming\python\python313\site-packages (from postgrest<0.16.0,>=0.10.8->supabase==2.3.5->-r requirements.txt (line 38)) (0.4.15)
+Requirement already satisfied: annotated-types>=0.6.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.104.1->-r requirements.txt (line 3)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.23.4 in c:\users\quick\appdata\roaming\python\python313\site-packages (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.104.1->-r requirements.txt (line 3)) (2.23.4)
+Requirement already satisfied: websockets<13,>=11 in c:\users\quick\appdata\roaming\python\python313\site-packages (from realtime<2.0.0,>=1.0.0->supabase==2.3.5->-r requirements.txt (line 38)) (12.0)
+Requirement already satisfied: pycparser in c:\users\quick\appdata\roaming\python\python313\site-packages (from cffi>=0.6->weasyprint==60.2->-r requirements.txt (line 54)) (3.0)
+Requirement already satisfied: prompt-toolkit>=3.0.36 in c:\users\quick\appdata\roaming\python\python313\site-packages (from click-repl>=0.2.0->celery==5.3.4->-r requirements.txt (line 35)) (3.0.52)
+Requirement already satisfied: webencodings in c:\users\quick\appdata\roaming\python\python313\site-packages (from cssselect2>=0.1->weasyprint==60.2->-r requirements.txt (line 54)) (0.5.1)
+Collecting termcolor (from fire>=0.3.0->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+Requirement already satisfied: brotli>=1.0.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from fonttools[woff]>=4.0.0->weasyprint==60.2->-r requirements.txt (line 54)) (1.2.0)
+Requirement already satisfied: zopfli>=0.1.4 in c:\users\quick\appdata\roaming\python\python313\site-packages (from fonttools[woff]>=4.0.0->weasyprint==60.2->-r requirements.txt (line 54)) (0.4.1)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached soupsieve-2.8.3-py3-none-any.whl.metadata (4.6 kB)
+Requirement already satisfied: matplotlib in c:\users\quick\appdata\roaming\python\python313\site-packages (from imgaug->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (3.10.3)
+Collecting imageio (from imgaug->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached imageio-2.37.3-py3-none-any.whl.metadata (9.7 kB)
+Collecting tifffile>=2022.8.12 (from scikit-image->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached tifffile-2026.4.11-py3-none-any.whl.metadata (31 kB)
+Collecting lazy-loader>=0.4 (from scikit-image->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached lazy_loader-0.5-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: contourpy>=1.0.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from matplotlib->imgaug->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (1.3.2)
+Requirement already satisfied: cycler>=0.10 in c:\users\quick\appdata\roaming\python\python313\site-packages (from matplotlib->imgaug->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (0.12.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from matplotlib->imgaug->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (1.4.8)
+Requirement already satisfied: pyparsing>=2.3.1 in c:\users\quick\appdata\roaming\python\python313\site-packages (from matplotlib->imgaug->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (3.2.3)
+INFO: pip is looking at multiple versions of pdf2docx to determine which version is compatible with other requirements. This could take a while.
+Collecting pdf2docx (from paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached pdf2docx-0.5.11-py3-none-any.whl.metadata (3.5 kB)
+  Using cached pdf2docx-0.5.10-py3-none-any.whl.metadata (3.5 kB)
+  Using cached pdf2docx-0.5.9-py3-none-any.whl.metadata (3.5 kB)
+  Using cached pdf2docx-0.5.8-py3-none-any.whl.metadata (3.2 kB)
+Collecting opencv-python-headless>=4.5 (from pdf2docx->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached opencv_python_headless-4.13.0.92-cp37-abi3-win_amd64.whl.metadata (20 kB)
+Collecting cssselect (from premailer->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached cssselect-1.4.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting cssutils (from premailer->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached cssutils-2.14.0-py3-none-any.whl.metadata (9.0 kB)
+Collecting cachetools (from premailer->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached cachetools-7.0.6-py3-none-any.whl.metadata (5.9 kB)
+Collecting more_itertools (from cssutils->premailer->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached more_itertools-11.0.2-py3-none-any.whl.metadata (41 kB)
+Collecting encutils (from cssutils->premailer->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached encutils-1.0.0-py3-none-any.whl.metadata (1.1 kB)
+Requirement already satisfied: bce-python-sdk in c:\users\quick\appdata\roaming\python\python313\site-packages (from visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (0.9.70)
+Collecting flask>=1.1.1 (from visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting Flask-Babel>=3.0.0 (from visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached flask_babel-4.0.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting rarfile (from visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached rarfile-4.2-py3-none-any.whl.metadata (4.4 kB)
+Requirement already satisfied: psutil in c:\users\quick\appdata\roaming\python\python313\site-packages (from visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (7.2.2)
+Collecting blinker>=1.9.0 (from flask>=1.1.1->visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting itsdangerous>=2.2.0 (from flask>=1.1.1->visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2>=3.1.2 (from flask>=1.1.1->visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe>=2.1.1 (from flask>=1.1.1->visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached markupsafe-3.0.3-cp313-cp313-win_amd64.whl.metadata (2.8 kB)
+Collecting werkzeug>=3.1.0 (from flask>=1.1.1->visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45))
+  Using cached werkzeug-3.1.8-py3-none-any.whl.metadata (4.0 kB)
+Requirement already satisfied: pycryptodome>=3.8.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from bce-python-sdk->visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (3.23.0)
+Requirement already satisfied: future>=0.6.0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from bce-python-sdk->visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (1.0.0)
+Requirement already satisfied: crc32c>=2.2.post0 in c:\users\quick\appdata\roaming\python\python313\site-packages (from bce-python-sdk->visualdl->paddleocr==2.7.0.3->-r requirements.txt (line 45)) (2.8)
+Using cached pytz-2023.3-py2.py3-none-any.whl (502 kB)
+Using cached paddleocr-2.7.0.3-py3-none-any.whl (465 kB)
+Using cached opencv_python-4.6.0.66-cp36-abi3-win_amd64.whl (35.6 MB)
+Using cached paddlepaddle-3.0.0-cp313-cp313-win_amd64.whl (97.1 MB)
+Using cached pdfplumber-0.10.3-py3-none-any.whl (48 kB)
+Using cached dateparser-1.1.8-py2.py3-none-any.whl (293 kB)
+Using cached pytest_cov-4.1.0-py3-none-any.whl (21 kB)
+Using cached pdfminer.six-20221105-py3-none-any.whl (5.6 MB)
+Using cached opencv_contrib_python-4.6.0.66-cp36-abi3-win_amd64.whl (42.5 MB)
+Using cached coverage-7.13.5-cp313-cp313-win_amd64.whl (222 kB)
+Using cached fire-0.7.1-py3-none-any.whl (115 kB)
+Using cached astor-0.8.1-py2.py3-none-any.whl (27 kB)
+Using cached attrdict-2.0.1-py2.py3-none-any.whl (9.9 kB)
+Using cached beautifulsoup4-4.14.3-py3-none-any.whl (107 kB)
+Using cached soupsieve-2.8.3-py3-none-any.whl (37 kB)
+Using cached cython-3.2.4-cp313-cp313-win_amd64.whl (2.8 MB)
+Using cached decorator-5.2.1-py3-none-any.whl (9.2 kB)
+Using cached imgaug-0.4.0-py2.py3-none-any.whl (948 kB)
+Using cached scikit_image-0.26.0-cp313-cp313-win_amd64.whl (11.9 MB)
+Using cached imageio-2.37.3-py3-none-any.whl (317 kB)
+Using cached lazy_loader-0.5-py3-none-any.whl (8.0 kB)
+Using cached tifffile-2026.4.11-py3-none-any.whl (248 kB)
+Using cached lmdb-2.2.0-cp313-cp313-win_amd64.whl (109 kB)
+Using cached pdf2docx-0.5.8-py3-none-any.whl (132 kB)
+Using cached opencv_python_headless-4.13.0.92-cp37-abi3-win_amd64.whl (40.1 MB)
+Using cached python_docx-1.2.0-py3-none-any.whl (252 kB)
+Using cached premailer-3.10.0-py2.py3-none-any.whl (19 kB)
+Using cached cachetools-7.0.6-py3-none-any.whl (13 kB)
+Using cached cssselect-1.4.0-py3-none-any.whl (18 kB)
+Using cached cssutils-2.14.0-py3-none-any.whl (180 kB)
+Using cached encutils-1.0.0-py3-none-any.whl (21 kB)
+Using cached more_itertools-11.0.2-py3-none-any.whl (71 kB)
+Using cached termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Using cached visualdl-2.5.3-py3-none-any.whl (6.3 MB)
+Using cached flask-3.1.3-py3-none-any.whl (103 kB)
+Using cached blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Using cached flask_babel-4.0.0-py3-none-any.whl (9.6 kB)
+Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached markupsafe-3.0.3-cp313-cp313-win_amd64.whl (15 kB)
+Using cached werkzeug-3.1.8-py3-none-any.whl (226 kB)
+Using cached rarfile-4.2-py3-none-any.whl (29 kB)
+Building wheels for collected packages: PyMuPDF
+python :   DEPRECATION: Building 'PyMuPDF' using the legacy setup.py 
+bdist_wheel mechanism, which will be removed in a future version. pip 25.3 
+will enforce this behaviour change. A possible replacement is to use the 
+standardized build interface by setting the `--use-pep517` option, (possibly 
+combined with `--no-build-isolation`), or adding a `pyproject.toml` file to 
+the source tree of 'PyMuPDF'. Discussion can be found at 
+https://github.com/pypa/pip/issues/6334
+At line:1 char:1
++ python -m pip install -r requirements.txt 2>&1 | Out-File -FilePath p ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  DEPRECATION: ...pip/issues/6334 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Building wheel for PyMuPDF (setup.py): started
+  Building wheel for PyMuPDF (setup.py): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  python setup.py bdist_wheel did not run successfully.
+  exit code: 1
+  
+  [105 lines of output]
+  PyMuPDF/setup.py: sys.argv: ['C:\\Users\\quick\\AppData\\Local\\Temp\\pip-ins
+tall-6mz3rtnh\\pymupdf_04b7c0764ca84e8192fb9f3b56c66a3d\\setup.py', 
+'bdist_wheel', '-d', 
+'C:\\Users\\quick\\AppData\\Local\\Temp\\pip-wheel-k_5fv_8c']
+  PyMuPDF/setup.py: os.getcwd(): C:\Users\quick\AppData\Local\Temp\pip-install-
+6mz3rtnh\pymupdf_04b7c0764ca84e8192fb9f3b56c66a3d
+  PyMuPDF/setup.py: __file__: C:\Users\quick\AppData\Local\Temp\pip-install-6mz
+3rtnh\pymupdf_04b7c0764ca84e8192fb9f3b56c66a3d\setup.py
+  PyMuPDF/setup.py: $PYTHON_ARCH: None
+  PyMuPDF/setup.py: os.environ (71):
+  PyMuPDF/setup.py:     ALLUSERSPROFILE: C:\ProgramData
+  PyMuPDF/setup.py:     APPDATA: C:\Users\quick\AppData\Roaming
+  PyMuPDF/setup.py:     BUNDLED_DEBUGPY_PATH: c:\Users\quick\.vscode\extensions
+\ms-python.debugpy-2025.18.0-win32-x64\bundled\libs\debugpy
+  PyMuPDF/setup.py:     CHOCOLATEYINSTALL: C:\ProgramData\chocolatey
+  PyMuPDF/setup.py:     CHOCOLATEYLASTPATHUPDATE: 133875577469604866
+  PyMuPDF/setup.py:     CHROME_CRASHPAD_PIPE_NAME: 
+\\.\pipe\crashpad_22336_YSYMCJIDXZAROACJ
+  PyMuPDF/setup.py:     CLAUDE_CODE_SSE_PORT: 43721
+  PyMuPDF/setup.py:     COLORTERM: truecolor
+  PyMuPDF/setup.py:     COMMONPROGRAMFILES: C:\Program Files\Common Files
+  PyMuPDF/setup.py:     COMMONPROGRAMFILES(X86): C:\Program Files (x86)\Common 
+Files
+  PyMuPDF/setup.py:     COMMONPROGRAMW6432: C:\Program Files\Common Files
+  PyMuPDF/setup.py:     COMPUTERNAME: PRIME
+  PyMuPDF/setup.py:     COMSPEC: C:\Windows\system32\cmd.exe
+  PyMuPDF/setup.py:     DRIVERDATA: C:\Windows\System32\Drivers\DriverData
+  PyMuPDF/setup.py:     EFC_10640_1262719628: 1
+  PyMuPDF/setup.py:     EFC_10640_1592913036: 1
+  PyMuPDF/setup.py:     EFC_10640_2283032206: 1
+  PyMuPDF/setup.py:     EFC_10640_2775293581: 1
+  PyMuPDF/setup.py:     EFC_10640_344590478: 1
+  PyMuPDF/setup.py:     EFC_10640_3789132940: 1
+  PyMuPDF/setup.py:     FPS_BROWSER_APP_PROFILE_STRING: Internet Explorer
+  PyMuPDF/setup.py:     FPS_BROWSER_USER_PROFILE_STRING: Default
+  PyMuPDF/setup.py:     GIT_ASKPASS: c:\Users\quick\AppData\Roaming\Code\User\g
+lobalStorage\vscode.git\askpass\493597c785d4c5cb\askpass.sh
+  PyMuPDF/setup.py:     GIT_EDITOR: :
+  PyMuPDF/setup.py:     GIT_MERGE_AUTOEDIT: no
+  PyMuPDF/setup.py:     GIT_PAGER: cat
+  PyMuPDF/setup.py:     HOMEDRIVE: C:
+  PyMuPDF/setup.py:     HOMEPATH: \Users\quick
+  PyMuPDF/setup.py:     IGCCSVC_DB: AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAANwOXg1EgZEi
++uT1I5IYocgQAAAACAAAAAAAQZgAAAAEAACAAAADgDb5Uh3hs/NlMesIY+DWK7I85rWNp5XyQC8eaQ4
+p8DwAAAAAOgAAAAAIAACAAAABXs2oEW/s4nA8cJO75x+jMzqU5eIqwlWn8ZZbg961gbmAAAABaWNd2h
+rsoC5ulGkUhXCWtbx9WVvwf/Dqw5DuJIIIi9bKilgvl5ujMihST17l2cSUd07F6iMniH8vvWVzJY7Hw
+UWJVhaNBDnsDs7C4pCKeloCajG+o9gWuGNHpyfu6zwNAAAAAXq/0CUL7KUf46cO1vNvdfp+nUjR4HKC
+8a46APzGQbAIrwVEnx3Fp7J8gWCxtQm2zGgOm61elab1NQ3hDDrgwFw==
+  PyMuPDF/setup.py:     LANG: en_US.UTF-8
+  PyMuPDF/setup.py:     LOCALAPPDATA: C:\Users\quick\AppData\Local
+  PyMuPDF/setup.py:     LOGONSERVER: \\PRIME
+  PyMuPDF/setup.py:     NUMBER_OF_PROCESSORS: 28
+  PyMuPDF/setup.py:     ONEDRIVE: C:\Users\quick\OneDrive
+  PyMuPDF/setup.py:     OS: Windows_NT
+  PyMuPDF/setup.py:     PATH: c:\Users\quick\AppData\Roaming\Code\User\globalSt
+orage\github.copilot-chat\debugCommand;c:\Users\quick\AppData\Roaming\Code\User
+\globalStorage\github.copilot-chat\copilotCli;C:\Users\quick\AppData\Local\Prog
+rams\Microsoft VS Code;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Py
+thon313\Scripts\;C:\Python313\;c:\Users\quick\AppData\Local\Programs\cursor\res
+ources\app\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windo
+ws\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program 
+Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Windows\system32;C:\Windows;C:\W
+indows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\Sys
+tem32\OpenSSH\;C:\Users\quick\AppData\Local\Microsoft\WindowsApps;c:\Users\quic
+k\AppData\Local\Programs\cursor\resources\app\bin;C:\ProgramData\chocolatey\bin
+;E:\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\NVIDIA 
+Corporation\NVIDIA NvDLISR;C:\Program 
+Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Program 
+Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL 
+Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Windows 
+Kits\10\Windows Performance Toolkit\;C:\Users\quick\AppData\Local\Microsoft\Win
+dowsApps;C:\Users\quick\AppData\Local\GitHubDesktop\bin;E:\cursor\resources\app
+\bin;E:\Windsurf\bin;C:\Users\quick\AppData\Roaming\npm;E:\New folder (2)\Kiro\
+bin;C:\Users\quick\AppData\Local\Programs\Antigravity\bin;C:\Users\quick\AppDat
+a\Local\Google\Cloud 
+SDK\google-cloud-sdk\bin;C:\Users\quick\AppData\Local\Programs\Microsoft VS Cod
+e\bin;;C:\Users\quick\flutter\bin;C:\Users\quick\.dotnet\tools;c:\Users\quick\.
+vscode\extensions\ms-python.debugpy-2025.18.0-win32-x64\bundled\scripts\noConfi
+gScripts
+  PyMuPDF/setup.py:     PATHEXT: 
+.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.PY;.PYW;.CPL
+  PyMuPDF/setup.py:     PIP_BUILD_TRACKER: 
+C:\Users\quick\AppData\Local\Temp\pip-build-tracker-b9qyansw
+  PyMuPDF/setup.py:     PROCESSOR_ARCHITECTURE: AMD64
+  PyMuPDF/setup.py:     PROCESSOR_IDENTIFIER: Intel64 Family 6 Model 183 
+Stepping 1, GenuineIntel
+  PyMuPDF/setup.py:     PROCESSOR_LEVEL: 6
+  PyMuPDF/setup.py:     PROCESSOR_REVISION: b701
+  PyMuPDF/setup.py:     PROGRAMDATA: C:\ProgramData
+  PyMuPDF/setup.py:     PROGRAMFILES: C:\Program Files
+  PyMuPDF/setup.py:     PROGRAMFILES(X86): C:\Program Files (x86)
+  PyMuPDF/setup.py:     PROGRAMW6432: C:\Program Files
+  PyMuPDF/setup.py:     PSMODULEPATH: 
+C:\Users\quick\OneDrive\Documents\WindowsPowerShell\Modules;C:\Program Files\Wi
+ndowsPowerShell\Modules;C:\Windows\system32\WindowsPowerShell\v1.0\Modules
+  PyMuPDF/setup.py:     PUBLIC: C:\Users\Public
+  PyMuPDF/setup.py:     PYDEVD_DISABLE_FILE_VALIDATION: 1
+  PyMuPDF/setup.py:     PYTHONSTARTUP: c:\Users\quick\AppData\Roaming\Code\User
+\workspaceStorage\a3e148d32a1223ec70cad49046522d6d\ms-python.python\pythonrc.py
+  PyMuPDF/setup.py:     PYTHON_BASIC_REPL: 1
+  PyMuPDF/setup.py:     SESSIONNAME: Console
+  PyMuPDF/setup.py:     SYSTEMDRIVE: C:
+  PyMuPDF/setup.py:     SYSTEMROOT: C:\Windows
+  PyMuPDF/setup.py:     TEMP: C:\Users\quick\AppData\Local\Temp
+  PyMuPDF/setup.py:     TERM_PROGRAM: vscode
+  PyMuPDF/setup.py:     TERM_PROGRAM_VERSION: 1.116.0
+  PyMuPDF/setup.py:     TMP: C:\Users\quick\AppData\Local\Temp
+  PyMuPDF/setup.py:     USERDOMAIN: PRIME
+  PyMuPDF/setup.py:     USERDOMAIN_ROAMINGPROFILE: PRIME
+  PyMuPDF/setup.py:     USERNAME: quick
+  PyMuPDF/setup.py:     USERPROFILE: C:\Users\quick
+  PyMuPDF/setup.py:     VSCODE_DEBUGPY_ADAPTER_ENDPOINTS: c:\Users\quick\.vscod
+e\extensions\ms-python.debugpy-2025.18.0-win32-x64\.noConfigDebugAdapterEndpoin
+ts\endpoint-3c844a5f6effa04c.txt
+  PyMuPDF/setup.py:     VSCODE_GIT_ASKPASS_EXTRA_ARGS:
+  PyMuPDF/setup.py:     VSCODE_GIT_ASKPASS_MAIN: c:\Users\quick\AppData\Roaming
+\Code\User\globalStorage\vscode.git\askpass\493597c785d4c5cb\askpass-main.js
+  PyMuPDF/setup.py:     VSCODE_GIT_ASKPASS_NODE: 
+C:\Users\quick\AppData\Local\Programs\Microsoft VS Code\Code.exe
+  PyMuPDF/setup.py:     VSCODE_GIT_IPC_HANDLE: 
+\\.\pipe\vscode-git-458ed83643-sock
+  PyMuPDF/setup.py:     VSCODE_INJECTION: 1
+  PyMuPDF/setup.py:     VSCODE_PYTHON_AUTOACTIVATE_GUARD: 1
+  PyMuPDF/setup.py:     WINDIR: C:\Windows
+  PyMuPDF/setup.py:     ZES_ENABLE_SYSMAN: 1
+  PyMuPDF/setup.py: mupdf_tgz already exists: C:\Users\quick\AppData\Local\Temp
+\pip-install-6mz3rtnh\pymupdf_04b7c0764ca84e8192fb9f3b56c66a3d\mupdf.tgz
+  PyMuPDF/setup.py: Extracting C:\Users\quick\AppData\Local\Temp\pip-install-6m
+z3rtnh\pymupdf_04b7c0764ca84e8192fb9f3b56c66a3d\mupdf.tgz
+  C:\Users\quick\AppData\Local\Temp\pip-install-6mz3rtnh\pymupdf_04b7c0764ca84e
+8192fb9f3b56c66a3d\setup.py:183: DeprecationWarning: Python 3.14 will, by 
+default, filter extracted tar archives and reject files or modify their 
+metadata. Use the filter argument to control this behavior.
+    t.extractall()
+  PyMuPDF/setup.py: mupdf_local='mupdf-1.20.3-source/'
+  PyMuPDF/setup.py: Building mupdf.
+  PyMuPDF/setup.py: Cannot find devenv.com in default locations, using: 
+'devenv.com'
+  PyMuPDF/setup.py: Building MuPDF by running: cd 
+mupdf-1.20.3-source/&&"devenv.com" platform/win32/mupdf.sln /Build 
+"ReleaseTesseract|x64" /Project mupdf
+  '"devenv.com"' is not recognized as an internal or external command,
+  operable program or batch file.
+  Traceback (most recent call last):
+    File "<string>", line 2, in <module>
+      exec(compile('''
+      ~~~~^^^^^^^^^^^^
+      # This is <pip-setuptools-caller> -- a caller that pip uses to run 
+setup.py
+      
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ...<32 lines>...
+      exec(compile(setup_py_code, filename, "exec"))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ''' % ('C:\\Users\\quick\\AppData\\Local\\Temp\\pip-install-6mz3rtnh\\pym
+updf_04b7c0764ca84e8192fb9f3b56c66a3d\\setup.py',), "<pip-setuptools-caller>", 
+"exec"))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+    File "<pip-setuptools-caller>", line 35, in <module>
+    File "C:\Users\quick\AppData\Local\Temp\pip-install-6mz3rtnh\pymupdf_04b7c0
+764ca84e8192fb9f3b56c66a3d\setup.py", line 550, in <module>
+      subprocess.run( command, shell=True, check=True)
+      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Python313\Lib\subprocess.py", line 577, in run
+      raise CalledProcessError(retcode, process.args,
+                               output=stdout, stderr=stderr)
+  subprocess.CalledProcessError: Command 'cd 
+mupdf-1.20.3-source/&&"devenv.com" platform/win32/mupdf.sln /Build 
+"ReleaseTesseract|x64" /Project mupdf' returned non-zero exit status 1.
+  [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem 
+with pip.
+  ERROR: Failed building wheel for PyMuPDF
+  Running setup.py clean for PyMuPDF
+Failed to build PyMuPDF
+
+[notice] A new release of pip is available: 25.1.1 -> 26.0.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+ERROR: Failed to build installable wheels for some pyproject.toml based 
+projects (PyMuPDF)
