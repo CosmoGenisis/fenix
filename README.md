@@ -47,6 +47,6 @@ npm run build
 
 ## Notes
 
-- The current repository is configured for Vercel deployment via `vercel.json`.
+- The current repository is configured for Vercel deployment via `netlify.json`.
 - Example environment files were added for root and backend configuration.
 - Use `npm run lint` and `npm run lint:fix` to check and fix code issues.
