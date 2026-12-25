@@ -7,6 +7,9 @@ import {
 import { eq } from 'drizzle-orm'
 
 export async function POST() {
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ error: 'Seed data is disabled in production' }, { status: 404 })
+  }
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 

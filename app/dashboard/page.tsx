@@ -22,7 +22,6 @@ import { PredictionsPanel } from '@/components/features/predictions-panel'
 import { IncomeExpenseChart } from '@/components/features/income-expense-chart'
 import { CategoryBreakdownChart } from '@/components/features/category-breakdown-chart'
 import { SpendingTrendChart } from '@/components/features/spending-trend-chart'
-import { ReminderDialog } from '@/components/features/reminder-dialog'
 import { CardWidget } from '@/components/features/card-widget'
 import { IncognitoAmount } from '@/components/features/incognito-amount'
 import { CurrencyExchanger } from '@/components/features/currency-exchanger'
@@ -54,6 +53,13 @@ export default async function DashboardPage(props: Props) {
         getCategories(),
         getSources()
 	])
+
+	const recentCounts = {
+		income: transactions.filter((tx) => tx.type === 'INCOME').length,
+		expense: transactions.filter((tx) => tx.type === 'EXPENSE').length,
+		transfer: transactions.filter((tx) => tx.type === 'TRANSFER').length,
+	}
+	const recentTotal = Math.max(transactions.length, 1)
 
 	return (
 		<div className="p-8 lg:p-12 w-full max-w-[1400px] mx-auto space-y-8 font-jakarta">
@@ -105,13 +111,15 @@ export default async function DashboardPage(props: Props) {
 				</div>
 			</section>
 
-			{/* Custom Promotional Banner */}
-			<section className="relative overflow-hidden w-full h-[140px] rounded-[2rem] bg-gradient-to-r from-blue-100 via-purple-50 to-orange-50/50 p-8 flex flex-col justify-center shadow-sm">
-				<div className="relative z-10 max-w-lg">
-					<h2 className="text-xl md:text-2xl font-medium tracking-tight text-slate-900 mb-2">Fenix 2.0 launch will be live on 25&apos; July.</h2>
-					<p className="text-[11px] text-slate-600 font-medium">Set a reminder and tune in live to catch all the latest updates.</p>
+			{/* Import guidance */}
+			<section className="relative overflow-hidden w-full rounded-[2rem] bg-gradient-to-r from-blue-100 via-purple-50 to-orange-50/50 p-8 shadow-sm">
+				<div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+					<div className="max-w-2xl">
+						<h2 className="text-xl md:text-2xl font-medium tracking-tight text-slate-900 mb-2">Bring in records without typing every transaction.</h2>
+						<p className="text-xs text-slate-600 font-medium leading-relaxed">Import a statement or screenshot, review low-confidence rows, and keep duplicates out of your history.</p>
+					</div>
+					<Link href="/dashboard/imports" className="inline-flex shrink-0 items-center justify-center rounded-full bg-slate-950 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800">Open imports</Link>
 				</div>
-                <ReminderDialog />
 			</section>
 
 			{/* Main Grids */}
@@ -179,23 +187,20 @@ export default async function DashboardPage(props: Props) {
 						<div className="flex items-start justify-between mb-6">
 							<div>
 								<h3 className="text-[15px] font-medium tracking-tight text-slate-900 mb-1">Activity Overview</h3>
-								<p className="text-xs text-slate-500 font-medium">{transactions.length * 12} transactions this month</p>
+								<p className="text-xs text-slate-500 font-medium">{transactions.length} recent transactions shown</p>
 							</div>
-							<div className="flex items-center gap-0.5 text-lg font-medium text-slate-900">
-								23%<span className="text-[14px]">↑</span>
-							</div>
+							<div className="text-lg font-medium text-slate-900">{transactions.length}</div>
 						</div>
 						<div className="w-full flex h-6 rounded-sm overflow-hidden gap-1 mb-4">
-							<div className="h-full bg-slate-900 w-[45%]" />
-							<div className="h-full bg-emerald-700/80 w-[25%]" />
-							<div className="h-full bg-orange-400 w-[15%]" />
-							<div className="h-full bg-yellow-300 w-[15%]" />
+							<div className="h-full bg-slate-900" style={{ width: `${(recentCounts.expense / recentTotal) * 100}%` }} />
+							<div className="h-full bg-emerald-700/80" style={{ width: `${(recentCounts.income / recentTotal) * 100}%` }} />
+							<div className="h-full bg-orange-400" style={{ width: `${(recentCounts.transfer / recentTotal) * 100}%` }} />
 						</div>
 						<div className="flex items-center justify-between mt-4 border-t border-slate-50 pt-4">
 							<div className="flex items-center gap-4 text-[10px] text-slate-500 font-medium tracking-tight">
-								<p>Payments <span className="font-bold text-slate-900 ml-1">264</span></p>
-								<p>Transfers <span className="font-bold text-slate-900 ml-1">126</span></p>
-								<p>Sales <span className="font-bold text-slate-900 ml-1">345</span></p>
+								<p>Expenses <span className="font-bold text-slate-900 ml-1">{recentCounts.expense}</span></p>
+								<p>Transfers <span className="font-bold text-slate-900 ml-1">{recentCounts.transfer}</span></p>
+								<p>Income <span className="font-bold text-slate-900 ml-1">{recentCounts.income}</span></p>
 							</div>
 							<Link href="/dashboard/history" className="w-6 h-6 flex items-center justify-center rounded border border-slate-200 hover:bg-slate-50 text-slate-400 hover:text-slate-600 transition-colors">
 								<ChevronRight className="w-3 h-3" />

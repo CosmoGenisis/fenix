@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { GoogleGenerativeAI } from '@google/generative-ai'
+import { geminiUnavailableResponse, getGeminiModel } from '@/lib/gemini'
 import {
   classifyScreenshot,
   isNoise,
@@ -13,7 +13,6 @@ import {
   type ParsedImportTransaction,
 } from '@/lib/import-engine'
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY!)
 
 // ─── Gemini Vision prompt (Stage 7) ──────────────────────────────────────────
 
@@ -63,7 +62,8 @@ export async function POST(request: NextRequest) {
     const imageHash = await hashImage(imageBase64)
 
     // Stage 1 — quick text extraction via Gemini (also handles dark mode, rotated, Hindi)
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
+    const model = getGeminiModel('gemini-2.5-flash')
+    if (!model) return NextResponse.json(geminiUnavailableResponse, { status: 503 })
     const cleanBase64 = imageBase64.replace(/^data:image\/\w+;base64,/, '')
 
     // Stage 3 / 7 — Single Gemini call does OCR + parsing + classification

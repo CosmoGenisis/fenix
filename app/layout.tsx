@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { ClerkProvider } from '@clerk/nextjs'
 import { Toaster } from 'sonner'
+import { isClerkConfigured } from '@/lib/config'
 import "./globals.css";
 
 const geistSans = Geist({
@@ -63,14 +64,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <ClerkProvider>
+  const page = (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} ${plusJakarta.variable} antialiased`}>
         {children}
         <Toaster />
       </body>
     </html>
-    </ClerkProvider>
-  );
+  )
+
+  // The landing page and /demo remain usable before Clerk is configured.
+  // Account-backed routes are redirected to /demo by proxy.ts in that state.
+  return isClerkConfigured ? <ClerkProvider>{page}</ClerkProvider> : page
 }

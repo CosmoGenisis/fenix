@@ -1,4 +1,6 @@
-﻿# Personal Finance Manager - System Architecture
+# Fenix — System Architecture
+
+> Implementation note: this document describes the code currently in the repository. The public `/demo` route uses labelled sample data and needs no credentials. Account-backed dashboard data requires Clerk and PostgreSQL; Gemini-backed routes are optional.
 
 ## Table of Contents
 1. [Overview](#overview)
@@ -14,45 +16,45 @@
 
 ## Overview
 
-**Personal Finance Manager** is a comprehensive financial management application that helps users track transactions, manage budgets, analyze spending patterns, and make informed financial decisions. The system combines a modern web frontend with a robust backend architecture to provide real-time financial insights and AI-powered recommendations.
+**Personal Finance Manager** is a comprehensive financial management application that helps users track transactions, manage budgets, analyze spending patterns, and make informed financial decisions. The system combines a modern web frontend with a robust backend architecture to provide financial summaries and optional AI-assisted recommendations.
 
 ### Key Features
 - 💳 **Transaction Management**: Track income and expenses across multiple accounts
 - 📊 **Financial Analytics**: Analyze spending patterns and trends
 - 🤖 **AI Assistant**: Get intelligent financial recommendations
-- 💱 **Multi-Currency Support**: Handle multiple currencies with real-time exchange rates
+- 💱 **Multi-Currency Support**: Handle multiple currencies with exchange-rate conversion when a provider is available
 - 📈 **Investment Tracking**: Monitor investment portfolios
 - 🎯 **Budget Planning**: Set and track financial goals
 - 📄 **Document Processing**: OCR and automated transaction import
-- 🔄 **Data Synchronization**: Seamless sync across multiple data sources
+- 🔄 **Data Imports**: Manual accounts plus statement, receipt and screenshot import workflows
 
 ---
 
 ## Technology Stack
 
 ### Frontend
-- **Framework**: Next.js 14+ (React)
+- **Framework**: Next.js 16 (React 19)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS + PostCSS
 - **State Management**: Context API + React Hooks
 - **UI Components**: Custom component library
 - **Database ORM**: Drizzle ORM (Type-safe)
-- **Authentication**: NextAuth.js (Supabase integration)
+- **Authentication**: Clerk
 
 ### Backend
-- **Python Service**: FastAPI/Flask-based microservice
+- **Python Services**: FastAPI services in `backend/` and `python-service/`
 - **Database**: PostgreSQL (via Supabase)
-- **Data Processing Layers**: 8-layer architecture (L0-L8)
-- **AI/ML**: TensorFlow, scikit-learn
+- **Data Processing Layers**: L0-L8 pipeline modules
+- **AI/ML**: Optional Gemini API routes; scikit-learn in the Python categorisation/comparison layers
 - **Task Scheduling**: Cron jobs for recurring tasks
 - **OCR**: Document intelligence for receipt processing
 - **API**: RESTful endpoints
 
 ### Infrastructure
-- **Deployment**: Vercel (Frontend), AWS/Azure (Backend)
+- **Deployment**: Next.js deployment configuration is present (`vercel.json`); Python service hosting must be configured separately
 - **Database**: Supabase (PostgreSQL managed)
-- **Currency API**: Real-time exchange rate provider
-- **Storage**: Cloud-based file storage
+- **Currency API**: Configured exchange-rate provider with a public fallback
+- **Storage**: PostgreSQL for persistent finance records; uploaded files are processed by import routes
 
 ---
 
@@ -67,7 +69,7 @@
 └────────────────────┬────────────────────────────────────┘
                      │ HTTPS
 ┌────────────────────▼────────────────────────────────────┐
-│                  API Gateway Layer                        │
+│               Server Actions / API Routes                  │
 │  (Next.js API Routes)                                    │
 └────────────────────┬────────────────────────────────────┘
                      │
@@ -112,7 +114,7 @@
 - **`/dashboard/transactions`**: Transaction list and detail view
 - **`/dashboard/accounts`**: Account management
 - **`/dashboard/categories`**: Category management
-- **`/dashboard/budgets`**: Budget creation and tracking
+- **`/dashboard/goals`**: Budget goals and progress tracking
 - **`/dashboard/investments`**: Investment portfolio management
 - **`/dashboard/goals`**: Financial goals tracking
 - **`/dashboard/ai-assistant`**: AI-powered financial advisor
@@ -130,15 +132,15 @@
 - **Context Providers**: Global state management
 
 #### API Routes
-- **`/api/transactions`**: CRUD operations for transactions
-- **`/api/accounts`**: Account management endpoints
-- **`/api/categories`**: Category operations
-- **`/api/predictions`**: AI-generated predictions
-- **`/api/currency`**: Exchange rate and currency data
-- **`/api/ocr`**: Document processing endpoints
-- **`/api/ai`**: AI assistant endpoints
-- **`/api/cron`**: Scheduled job handlers
-- **`/api/test`**: Test utilities
+- **Server Actions**: Account, transaction, category, goal, investment, import and settings mutations
+- **`/api/transactions/recent`**: Recent transactions for the signed-in user
+- **`/api/currency/exchange`**: Exchange-rate lookup and conversion
+- **`/api/predictions`**: Optional Gemini-backed predictions
+- **`/api/ai/chat`**: Optional Gemini-backed assistant
+- **`/api/ocr`**: Screenshot/receipt extraction and import confidence routing
+- **`/api/ai/compare` and `/api/ai/normalize`**: Optional Gemini-backed comparison and normalisation
+- **`/api/cron/process-recurring`**: Recurring-transaction handler protected by `CRON_SECRET`
+- **`/api/test`**: Development test utilities; do not expose seed/test behaviour as a production feature
 
 ### 2. Backend Services (Python)
 
@@ -163,13 +165,13 @@
 - **Accounts**: Bank accounts, credit cards, wallets
 - **Transactions**: Individual financial transactions
 - **Categories**: Transaction categories and subcategories
-- **Tags**: Custom transaction tags
-- **Budgets**: Budget definitions and tracking
+- **Sources**: Income/expense sources
+- **Goals**: Savings and budget goals
 - **Goals**: Financial goals and milestones
-- **Investments**: Investment holdings and performance
-- **Exchange Rates**: Currency conversion rates (cached)
-- **Reports**: Generated financial reports
-- **Audit Logs**: System audit trail
+- **Holdings and Investment Transactions**: Portfolio positions and activity
+- **Imports and Import Sessions**: Import batches, sessions and user corrections
+- **Reminders**: User reminders
+- **Account Currencies**: Currency balances associated with accounts
 
 ---
 
@@ -180,7 +182,7 @@
 ```
 1. Data Input
    ├─ Manual Entry (User form)
-   ├─ Automated Import (Bank/CSV)
+   ├─ File Import (CSV/statement)
    ├─ OCR Processing (Receipt/Document)
    └─ API Integration (Third-party)
 
@@ -218,66 +220,42 @@
 
 ## Security & Authentication
 
-### Authentication Flow
-- **Method**: OAuth 2.0 with NextAuth.js
-- **Provider**: Supabase Auth
-- **Session**: JWT tokens with refresh mechanism
-- **MFA**: Optional multi-factor authentication
+### Authentication
+- **Provider**: Clerk for account-backed routes
+- **Public routes**: Landing page, `/demo`, sign-in and sign-up
+- **Demo-only mode**: If Clerk server configuration is absent, account-backed pages redirect to `/demo` and account APIs return `503`
+- **Cron**: `/api/cron/process-recurring` validates `CRON_SECRET`
 
-### Authorization
-- **Role-Based Access Control (RBAC)**:
-  - Admin: Full system access
-  - User: Personal data access
-  - Viewer: Read-only access (for shared reports)
+### Authorisation
+- Finance records are scoped by the signed-in Clerk user ID in server actions and data queries.
+- There is no implemented admin/viewer RBAC model in the current code.
 
 ### Data Security
-- **Encryption**: TLS for data in transit
-- **Database**: Row-level security (RLS) policies
-- **API**: Rate limiting and input validation
-- **Sensitive Data**: Hashed passwords, encrypted tokens
-- **Audit Logging**: All data modifications tracked
+- Secrets are read from environment variables and must not be committed.
+- Import text is passed through PII redaction helpers before AI-assisted processing where that flow applies.
+- AI routes return `503` when `GOOGLE_GEMINI_API_KEY` is absent.
+- Database row-level security, central audit logging and production rate limiting are not claimed as implemented; they remain deployment/hardening work.
 
 ---
 
 ## API Structure
 
-### RESTful Endpoints
+Most dashboard mutations use Next.js Server Actions rather than a public REST CRUD API. Route handlers currently include:
 
-#### Transactions API
-```
-GET    /api/transactions              - List all transactions
-GET    /api/transactions/[id]         - Get transaction details
-POST   /api/transactions              - Create transaction
-PUT    /api/transactions/[id]         - Update transaction
-DELETE /api/transactions/[id]         - Delete transaction
-POST   /api/transactions/import       - Bulk import
-```
-
-#### Accounts API
-```
-GET    /api/accounts                  - List all accounts
-GET    /api/accounts/[id]             - Get account details
-POST   /api/accounts                  - Create account
-PUT    /api/accounts/[id]             - Update account
-DELETE /api/accounts/[id]             - Delete account
+```text
+GET  /api/transactions/recent
+GET  /api/currency/exchange
+POST /api/currency/exchange
+POST /api/ocr
+POST /api/ai/chat
+POST /api/ai/compare
+POST /api/ai/normalize
+POST /api/predictions
+GET  /api/cron/process-recurring
+POST /api/cron/process-recurring
 ```
 
-#### AI/Analysis API
-```
-GET    /api/predictions               - Get predictions
-GET    /api/ai/recommendations        - Get AI recommendations
-POST   /api/ai/analyze                - Analyze financial data
-```
-
-### Response Format
-```json
-{
-  "success": true,
-  "data": { ... },
-  "message": "Operation successful",
-  "timestamp": "2024-01-15T10:30:00Z"
-}
-```
+AI-backed routes require authentication through the proxy and return `503` when Gemini is not configured.
 
 ---
 
@@ -285,55 +263,22 @@ POST   /api/ai/analyze                - Analyze financial data
 
 ### Entity Relationship Overview
 
+```text
+Users (Clerk identity mirrored for preferences)
+  ├─ Accounts ── Account Currencies
+  ├─ Transactions ── Categories / Sources / Accounts
+  ├─ Goals
+  ├─ Holdings ── Investment Transactions
+  ├─ Imports / Import Sessions / User Corrections
+  └─ Reminders
 ```
-Users
-  ├─ Has Many: Accounts
-  ├─ Has Many: Transactions
-  ├─ Has Many: Categories (Custom)
-  ├─ Has Many: Budgets
-  └─ Has Many: Goals
 
-Accounts
-  ├─ Belongs To: Users
-  ├─ Has Many: Transactions
-  └─ Has Many: Investments
-
-Transactions
-  ├─ Belongs To: Accounts
-  ├─ Belongs To: Categories
-  └─ Has Many: Tags
-
-Budgets
-  ├─ Belongs To: Users
-  ├─ Belongs To: Categories
-  └─ Has Many: Budget Items
-
-Investments
-  ├─ Belongs To: Accounts
-  └─ Has Many: Investment Holdings
-```
+The authoritative schema is `db/schema.ts`; migrations are in `drizzle/`.
 
 ### Performance Considerations
-- Indexed columns: `user_id`, `account_id`, `category_id`, `created_at`
-- Partitioned tables: Transactions (by date)
-- Materialized views: Common analytics queries
-- Connection pooling: Optimized database connections
-
----
-
-## Monitoring & Logging
-
-### System Monitoring
-- **Performance Metrics**: Response times, database queries
-- **Error Tracking**: Application errors and stack traces
-- **User Analytics**: Feature usage and user behavior
-- **Health Checks**: Service availability and uptime
-
-### Logging Levels
-- **ERROR**: Critical issues requiring attention
-- **WARN**: Potential issues or deprecated usage
-- **INFO**: General operational information
-- **DEBUG**: Detailed debugging information
+- Database access uses a pooled `postgres` client through Drizzle.
+- Dashboard queries group transactions in SQL before currency conversion.
+- Additional indexes, partitioning, materialized views and production monitoring should be added from measured query patterns rather than assumed.
 
 ---
 

@@ -1,16 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { GoogleGenerativeAI } from '@google/generative-ai'
+import { geminiUnavailableResponse, getGeminiModel } from '@/lib/gemini'
 
-// Initialize Gemini AI
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY!)
-
-console.log('API Key loaded:', !!process.env.GOOGLE_GEMINI_API_KEY)
 
 export async function POST(request: NextRequest) {
-  console.log('AI Chat API called')
   try {
     const { message, context } = await request.json()
-    console.log('Received message:', message)
 
     if (!message) {
       return NextResponse.json(
@@ -20,7 +14,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Get the Gemini model
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
+    const model = getGeminiModel('gemini-2.5-flash')
+    if (!model) return NextResponse.json(geminiUnavailableResponse, { status: 503 })
 
     // Create a financial advisor persona with context
     const systemPrompt = `You are Fin, a helpful financial advisor AI assistant for a personal finance management app called Fenix.

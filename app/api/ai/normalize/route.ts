@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { GoogleGenerativeAI } from '@google/generative-ai'
+import { geminiUnavailableResponse, getGeminiModel } from '@/lib/gemini'
 
 type ImagePart = {
   inlineData: {
@@ -8,7 +8,6 @@ type ImagePart = {
   }
 }
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY!)
 
 export async function POST(request: NextRequest) {
   try {
@@ -48,7 +47,8 @@ export async function POST(request: NextRequest) {
 }
 
 async function processWithAI(rawText: string, imageParts: ImagePart[]) {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' })
+    const model = getGeminiModel('gemini-2.0-flash')
+    if (!model) return NextResponse.json(geminiUnavailableResponse, { status: 503 })
 
     const systemPrompt = `
 You are a strict financial data normalization assistant.

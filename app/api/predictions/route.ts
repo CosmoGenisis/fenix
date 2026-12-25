@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { GoogleGenerativeAI } from '@google/generative-ai'
+import { geminiUnavailableResponse, getGeminiModel } from '@/lib/gemini'
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY!)
 
 export async function POST(request: NextRequest) {
   try {
     const { income, expenses, categories, months } = await request.json()
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
+    const model = getGeminiModel('gemini-2.5-flash')
+    if (!model) return NextResponse.json(geminiUnavailableResponse, { status: 503 })
 
     const prompt = `You are a financial prediction AI. Based on the following financial data, provide predictions and insights.
 

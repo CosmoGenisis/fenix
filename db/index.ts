@@ -1,22 +1,45 @@
-import { drizzle } from 'drizzle-orm/postgres-js'
+import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 import * as schema from './schema'
 
-if (!process.env.DATABASE_URL) {
-	throw new Error('DATABASE_URL environment variable is not set')
+type Database = PostgresJsDatabase<typeof schema>
+
+let database: Database | undefined
+
+function createDatabase(): Database {
+  const databaseUrl = process.env.DATABASE_URL
+  if (!databaseUrl) {
+    throw new Error(
+      'DATABASE_URL is not configured. Add it to .env.local to use account-backed Fenix features, or open /demo for the sample-data demo.',
+    )
+  }
+
+  const client = postgres(databaseUrl, {
+    max: 10,
+    idle_timeout: 20,
+    connect_timeout: 30,
+    ssl: 'require',
+    prepare: false,
+    ...(process.platform === 'win32' && { family: 6 }),
+  })
+
+  return drizzle(client, { schema })
 }
 
-// Create postgres client with connection pooling for Supabase
-const client = postgres(process.env.DATABASE_URL, {
-	max: 10, // Maximum number of connections
-	idle_timeout: 20, // Close idle connections after 20 seconds
-	connect_timeout: 30, // Connection timeout in seconds
-	ssl: 'require', // Supabase requires SSL
-	prepare: false, // Disable prepared statements for better compatibility
-	// Force IPv6 if available
-	...(process.platform === 'win32' && { family: 6 }),
+function getDatabase(): Database {
+  database ??= createDatabase()
+  return database
+}
+
+/**
+ * Lazily create the database client so importing server modules during a
+ * build, or opening the public sample-data demo, does not require credentials.
+ * The first real database operation still fails clearly if DATABASE_URL is absent.
+ */
+export const db = new Proxy({} as Database, {
+  get(_target, property, receiver) {
+    const instance = getDatabase()
+    const value = Reflect.get(instance, property, receiver)
+    return typeof value === 'function' ? value.bind(instance) : value
+  },
 })
-
-// Initialize Drizzle ORM with Supabase PostgreSQL database
-export const db = drizzle(client, { schema })
-

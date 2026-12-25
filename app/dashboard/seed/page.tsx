@@ -10,6 +10,15 @@ export default function SeedPage() {
   const [result, setResult] = useState<Record<string, number> | null>(null)
   const [error, setError] = useState<string | null>(null)
 
+  if (process.env.NODE_ENV === 'production') {
+    return (
+      <div className="p-6 max-w-lg mx-auto">
+        <h1 className="text-3xl font-bold">Seed data disabled</h1>
+        <p className="text-muted-foreground mt-2">This destructive development tool is unavailable in production.</p>
+      </div>
+    )
+  }
+
   const runSeed = async () => {
     setStatus('loading')
     setError(null)

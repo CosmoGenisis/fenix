@@ -54,3 +54,13 @@ Thumbs.db
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+# Python and generated diagnostics
+__pycache__/
+*.py[cod]
+*.log
+*_output.txt
+tsc_output.txt
+eslint.json
+lint.json
+critical_install.txt

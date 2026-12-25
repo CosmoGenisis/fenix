@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { SignedIn, SignedOut, UserButton } from '@clerk/nextjs'
+import { isClerkConfigured } from '@/lib/config'
 import Image from 'next/image'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion } from 'motion/react'
 import { 
   ArrowRight, Eye, CreditCard, Bell, ArrowUpRight, ArrowDownLeft, 
-  CheckCircle, Target, BookOpen, Briefcase, ChevronRight, Facebook, Instagram, Twitter, Linkedin, Activity
+  CheckCircle, Target, BookOpen, Briefcase, Activity
 } from 'lucide-react'
 
 // Dummy Fenix2 Logo Component
@@ -22,28 +23,10 @@ const Logo = () => (
   </div>
 )
 
-const TESTIMONIALS = [
-  { name: 'John Doe', role: 'Business Owner', img: 'https://i.pravatar.cc/100?u=a', text: 'This platform has completely transformed our workflow. Our use user experience improves tremendously and our business is continuously very resourced.' },
-  { name: 'Emily Blunt', role: 'Designer', img: 'https://i.pravatar.cc/100?u=b', text: 'We highly value this great platform. We integrate all tools into one single project. We save time while feeling exactly how the future relates towards.' },
-  { name: 'Marcus Doe', role: 'Developer', img: 'https://i.pravatar.cc/100?u=c', text: 'The integration capability of this app has driven departmental operations significantly. We’ve seen recommendations skyrocket the impact without overcomplicate.' },
-  { name: 'Sarah Lee', role: 'Product Manager', img: 'https://i.pravatar.cc/100?u=d', text: 'I cannot imagine going back to our old system. The dashboard provides insights we never knew we wanted, but now absolutely need.' },
-  { name: 'Alex Wong', role: 'Freelancer', img: 'https://i.pravatar.cc/100?u=e', text: 'For a solopreneur, keeping track of everything was a nightmare. This system streamlined my invoicing and expense tracking beautifully.' },
-  { name: 'Jessica Chen', role: 'Marketing Lead', img: 'https://i.pravatar.cc/100?u=f', text: 'The AI predictions have essentially gamified how we manage budgets. Our team is more aligned and significantly more efficient.' }
-];
 
 export default function LandingPage() {
   const [activeStep, setActiveStep] = useState(0)
-  const [activeTestimonial, setActiveTestimonial] = useState(0)
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length)
-    }, 5000)
-    return () => clearInterval(interval)
-  }, [])
-
-  const nextTestimonial = () => setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length)
-  const prevTestimonial = () => setActiveTestimonial((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
 
   return (
     <div className="min-h-screen font-jakarta bg-[#fcfaf6] text-slate-900 overflow-x-hidden selection:bg-amber-200">
@@ -60,21 +43,33 @@ export default function LandingPage() {
               <li><Link href="#how-it-works" className="hover:text-black transition-colors">How It Works</Link></li>
             </ul>
             <div className="flex items-center gap-3">
-              <SignedOut>
-                <Link href="/signin" className="hidden md:flex text-sm font-semibold text-slate-600 hover:text-black transition-colors px-3 py-2">
-                  Log In
-                </Link>
-                <Link href="/signup" className="flex items-center gap-2 bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-slate-800 transition-all shadow-sm">
-                  Sign Up
+              {isClerkConfigured ? (
+                <>
+                  <SignedOut>
+                    <Link href="/demo" className="hidden md:flex text-sm font-semibold text-slate-600 hover:text-black transition-colors px-3 py-2">
+                      Live Demo
+                    </Link>
+                    <Link href="/signin" className="hidden md:flex text-sm font-semibold text-slate-600 hover:text-black transition-colors px-3 py-2">
+                      Log In
+                    </Link>
+                    <Link href="/signup" className="flex items-center gap-2 bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-slate-800 transition-all shadow-sm">
+                      Sign Up
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </SignedOut>
+                  <SignedIn>
+                    <Link href="/dashboard" className="hidden md:flex text-sm font-semibold text-slate-600 hover:text-black transition-colors px-3 py-2 border border-slate-200 rounded-full bg-white">
+                      Dashboard
+                    </Link>
+                    <UserButton />
+                  </SignedIn>
+                </>
+              ) : (
+                <Link href="/demo" className="flex items-center gap-2 bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-slate-800 transition-all shadow-sm">
+                  Try Sample Demo
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-              </SignedOut>
-              <SignedIn>
-                <Link href="/dashboard" className="hidden md:flex text-sm font-semibold text-slate-600 hover:text-black transition-colors px-3 py-2 border border-slate-200 rounded-full bg-white">
-                  Dashboard
-                </Link>
-                <UserButton />
-              </SignedIn>
+              )}
             </div>
           </div>
         </nav>
@@ -178,11 +173,11 @@ export default function LandingPage() {
             <div className="flex items-center justify-between mb-8 relative z-10">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full border-2 border-white overflow-hidden shadow-sm bg-amber-200">
-                  <Image src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="Amina Rahman" width={40} height={40} className="w-full h-full object-cover" />
+                  <span className="flex h-full w-full items-center justify-center text-xs font-black text-slate-900">FX</span>
                 </div>
                 <div>
-                  <p className="text-[10px] font-semibold text-slate-500">Welcome back,</p>
-                  <p className="text-sm font-bold text-slate-900">Amina Rahman</p>
+                  <p className="text-[10px] font-semibold text-slate-500">Sample account</p>
+                  <p className="text-sm font-bold text-slate-900">Fenix Demo</p>
                 </div>
               </div>
               <div className="w-8 h-8 rounded-full bg-white/70 flex items-center justify-center hover:bg-white cursor-pointer transition-colors">
@@ -300,44 +295,43 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── TRUSTED BY MARQUEE ── */}
-      <section className="py-12 border-y border-slate-100 bg-white relative z-20 overflow-hidden text-center">
+      {/* ── TECHNOLOGY MARQUEE ── */}
+      <section className="py-12 border-y border-slate-100 bg-white relative z-20 overflow-hidden text-center" aria-label="Fenix technology stack">
         <div className="max-w-6xl mx-auto px-6 mb-6">
-          <p className="text-center text-xs font-bold tracking-widest text-slate-400 uppercase">Trusted by forward-thinking companies</p>
+          <p className="text-center text-xs font-bold tracking-widest text-slate-400 uppercase">Built with an inspectable product stack</p>
         </div>
-        <div className="flex w-max opacity-60 hover:opacity-100 transition-opacity">
+        <div className="flex w-max opacity-70 hover:opacity-100 transition-opacity">
           <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ repeat: Infinity, duration: 40, ease: "linear" }} className="flex gap-16 items-center px-8">
             {[...Array(4)].map((_, i) => (
-               <div key={i} className="flex gap-16 items-center">
-                  {/* Simulated Company Logos */}
-                  <h3 className="text-xl font-black text-slate-800 tracking-tighter">acme<span className="text-amber-500">corp</span></h3>
-                  <h3 className="text-2xl font-black text-slate-900 tracking-widest uppercase">Global</h3>
-                  <h3 className="text-xl font-bold text-slate-700 italic">fin<span className="font-light">tech</span></h3>
-                  <div className="flex items-center gap-1"><div className="w-6 h-6 bg-slate-800 rounded-lg"/><span className="text-lg font-bold text-slate-800">Nexus</span></div>
-                  <h3 className="text-2xl font-black text-slate-800 tracking-tight flex items-center gap-1">VORTEX<div className="w-2 h-2 bg-amber-500 rounded-full"/></h3>
+               <div key={i} className="flex gap-16 items-center" aria-hidden={i > 0}>
+                  <h3 className="text-xl font-black text-slate-800 tracking-tighter">Next.js</h3>
+                  <h3 className="text-2xl font-black text-slate-900 tracking-widest uppercase">TypeScript</h3>
+                  <h3 className="text-xl font-bold text-slate-700 italic">PostgreSQL</h3>
+                  <div className="flex items-center gap-1"><div className="w-6 h-6 bg-slate-800 rounded-lg"/><span className="text-lg font-bold text-slate-800">Drizzle</span></div>
+                  <h3 className="text-2xl font-black text-slate-800 tracking-tight flex items-center gap-1">FastAPI<div className="w-2 h-2 bg-amber-500 rounded-full"/></h3>
                </div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* ── SEAMLESS INTEGRATIONS ORBIT ── */}
+      {/* ── IMPORTS AND DATA FLOW ── */}
       <section className="py-24 px-6 bg-[#fcfaf6] relative z-20 overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row items-center gap-16">
             <div className="flex-1 text-left relative z-10">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-bold mb-6">
-                 <Target className="w-4 h-4" /> Seamless Connectivity
+                 <Target className="w-4 h-4" /> Reviewable Imports
               </div>
-              <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-6">Connects with everything you <span className="text-amber-500">already use</span></h2>
-              <p className="text-slate-600 font-medium mb-8 max-w-md text-lg leading-relaxed">Fenix links instantly to over 11,000+ banks, wallets, and systems. Stop switching tabs and start seeing your entire financial ecosystem in one beautiful place.</p>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-6">Bring records in without <span className="text-amber-500">losing control</span></h2>
+              <p className="text-slate-600 font-medium mb-8 max-w-md text-lg leading-relaxed">Add accounts manually, import statements, or extract transactions from receipts and screenshots. Low-confidence records stay reviewable instead of being silently trusted.</p>
               <ul className="space-y-4 mb-10">
-                <li className="flex items-center gap-3 text-sm font-semibold text-slate-800"><CheckCircle className="w-5 h-5 text-emerald-500" /> Automated nightly ledger syncing</li>
-                <li className="flex items-center gap-3 text-sm font-semibold text-slate-800"><CheckCircle className="w-5 h-5 text-emerald-500" /> 256-bit bank-level encryption standard</li>
-                <li className="flex items-center gap-3 text-sm font-semibold text-slate-800"><CheckCircle className="w-5 h-5 text-emerald-500" /> Compatible with international banks</li>
+                <li className="flex items-center gap-3 text-sm font-semibold text-slate-800"><CheckCircle className="w-5 h-5 text-emerald-500" /> Duplicate checks before import</li>
+                <li className="flex items-center gap-3 text-sm font-semibold text-slate-800"><CheckCircle className="w-5 h-5 text-emerald-500" /> PII redaction before AI-assisted parsing</li>
+                <li className="flex items-center gap-3 text-sm font-semibold text-slate-800"><CheckCircle className="w-5 h-5 text-emerald-500" /> Multi-currency accounts and categories</li>
               </ul>
-              <Link href="/signup" className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-full font-bold hover:bg-amber-400 hover:text-slate-900 transition-colors shadow-xl">
-                 Explore Integrations <ArrowRight className="w-4 h-4" />
+              <Link href="/demo" className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-full font-bold hover:bg-amber-400 hover:text-slate-900 transition-colors shadow-xl">
+                 Try the Sample Demo <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -354,7 +348,7 @@ export default function LandingPage() {
                {/* Orbiting Entities */}
                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] animate-[spin_20s_linear_infinite] z-10">
                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-white rounded-2xl shadow-lg border border-slate-100 flex items-center justify-center animate-[spin_20s_linear_infinite_reverse]">
-                   <span className="font-black text-blue-600 text-xl tracking-tighter italic">P</span>
+                   <span className="font-black text-blue-600 text-xl tracking-tighter italic">OCR</span>
                  </div>
                  <div className="absolute top-1/2 -right-6 -translate-y-1/2 w-12 h-12 bg-white rounded-2xl shadow-lg border border-slate-100 flex items-center justify-center animate-[spin_20s_linear_infinite_reverse]">
                    <Briefcase className="w-6 h-6 text-slate-800" />
@@ -363,7 +357,7 @@ export default function LandingPage() {
                    <CreditCard className="w-6 h-6 text-amber-500" />
                  </div>
                  <div className="absolute top-1/2 -left-6 -translate-y-1/2 w-12 h-12 bg-white rounded-2xl shadow-lg border border-slate-100 flex items-center justify-center animate-[spin_20s_linear_infinite_reverse]">
-                   <span className="font-black text-emerald-600 text-lg">Stripe</span>
+                   <span className="font-black text-emerald-600 text-lg">SQL</span>
                  </div>
                </div>
             </div>
@@ -383,8 +377,8 @@ export default function LandingPage() {
                  <div className="flex gap-3 mb-6 items-center">
                    <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">JD</div>
                    <div className="space-y-0.5">
-                     <p className="text-sm font-bold text-slate-900">John Doe</p>
-                     <p className="text-[10px] font-medium text-slate-500">Premium Member</p>
+                     <p className="text-sm font-bold text-slate-900">Sample Account</p>
+                     <p className="text-[10px] font-medium text-slate-500">Demo data</p>
                    </div>
                  </div>
                  <p className="text-[10px] text-slate-500 font-medium mb-1">Total Savings Tracking</p>
@@ -406,20 +400,20 @@ export default function LandingPage() {
           </div>
           <div className="flex-1 text-left relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold mb-6">
-                 <Activity className="w-4 h-4" /> Live Tracking
+                 <Activity className="w-4 h-4" /> Finance Overview
             </div>
-            <h3 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 mb-6 pr-10">Live Financial System <span className="text-blue-600">Monitoring</span></h3>
-            <p className="text-slate-600 font-medium mb-8 text-lg leading-relaxed max-w-sm">The update is real-time as well, so rest assured, the platform provides real-time updates without delays.</p>
+            <h3 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 mb-6 pr-10">Income, spending and goals <span className="text-blue-600">in one view</span></h3>
+            <p className="text-slate-600 font-medium mb-8 text-lg leading-relaxed max-w-sm">Dashboards summarise recorded transactions by account, category and period so patterns are easier to explain and act on.</p>
             <ul className="space-y-4 mb-10">
-              {['Get real-time up to the point notification from our app.', 'Track Income and Expenses instantly.', 'Unlock detailed currency description.'].map((text, i) => (
+              {['Review recent transactions and account balances.', 'Compare income and expenses by month.', 'Convert totals into your base currency.'].map((text, i) => (
                 <li key={i} className="flex items-center gap-3 text-sm font-semibold text-slate-800">
                   <CheckCircle className="w-5 h-5 text-emerald-500" />
                   <span>{text}</span>
                 </li>
               ))}
             </ul>
-            <Link href="/signup" className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-600 transition-colors shadow-xl text-sm">
-               Start Monitoring <ArrowRight className="w-4 h-4" />
+            <Link href="/demo" className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-600 transition-colors shadow-xl text-sm">
+               Open the Demo <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -431,16 +425,16 @@ export default function LandingPage() {
                  <Target className="w-4 h-4" /> Smart Planning
             </div>
             <h3 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 mb-6">Flexible Financial <span className="text-amber-500">Plan Builder</span></h3>
-            <p className="text-slate-600 font-medium mb-8 text-lg leading-relaxed">It makes it much easier for both individuals and family to monitor their accounts and design budgets perfectly.</p>
+            <p className="text-slate-600 font-medium mb-8 text-lg leading-relaxed">Set category budgets and savings goals, then compare progress with recorded spending.</p>
             <ul className="space-y-4 mb-10">
-              {['Set parameters for living expenses.', 'Tailor budgets with a single click.', 'Automate giving suggestions.'].map((text, i) => (
+              {['Set parameters for living expenses.', 'Tailor budgets with a single click.', 'Review forecast views before changing a plan.'].map((text, i) => (
                 <li key={i} className="flex items-center gap-3 text-sm font-semibold text-slate-800">
                   <CheckCircle className="w-5 h-5 text-emerald-500 flex-shrink-0" />
                   <span>{text}</span>
                 </li>
               ))}
             </ul>
-            <Link href="/signup" className="inline-flex items-center gap-2 bg-white border-2 border-slate-200 text-slate-900 px-6 py-3 rounded-full font-bold hover:border-amber-400 hover:bg-amber-50 transition-all shadow-sm text-sm">
+            <Link href="/demo" className="inline-flex items-center gap-2 bg-white border-2 border-slate-200 text-slate-900 px-6 py-3 rounded-full font-bold hover:border-amber-400 hover:bg-amber-50 transition-all shadow-sm text-sm">
                Build Your Plan <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -547,12 +541,12 @@ export default function LandingPage() {
                 <motion.div initial={{ opacity:0, x:-20 }} animate={{ opacity:1, x:0 }} className="bg-gradient-to-tr from-blue-100 to-indigo-50 rounded-[2.5rem] p-8 relative overflow-hidden shadow-xl h-full flex flex-col justify-center gap-4">
                   <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-4">
                     <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white"><Briefcase className="w-5 h-5"/></div>
-                    <div><p className="text-sm font-bold">Chase Bank</p><p className="text-xs text-slate-500">Connected</p></div>
+                    <div><p className="text-sm font-bold">Salary Account</p><p className="text-xs text-slate-500">Sample data</p></div>
                     <CheckCircle className="w-5 h-5 text-green-500 ml-auto"/>
                   </div>
                   <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-4 opacity-50 relative">
                     <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white"><CreditCard className="w-5 h-5"/></div>
-                    <div><p className="text-sm font-bold">Bank of America</p><p className="text-xs text-slate-500">Syncing...</p></div>
+                    <div><p className="text-sm font-bold">Everyday Wallet</p><p className="text-xs text-slate-500">Manual / imported records</p></div>
                     <div className="w-4 h-4 border-2 border-slate-400 border-t-slate-800 rounded-full animate-spin ml-auto" />
                   </div>
                 </motion.div>
@@ -575,7 +569,7 @@ export default function LandingPage() {
                
                {[
                  { title: 'Sign Up In Seconds', desc: 'Find your account easily right fast from your phone right out to your browser desktop application.' },
-                 { title: 'Connect Your Accounts', desc: 'Securely connect to your bank, credit cards & loan accounts so we can provide overall snapshot.' },
+                 { title: 'Add or Import Accounts', desc: 'Add accounts manually or import statements and screenshots to build one overall snapshot.' },
                  { title: 'Track and Succeed!', desc: 'Manage finances as well as set goals right from the interface in real time.' }
                ].map((step, i) => (
                  <div key={i} className="flex gap-6 relative z-10 cursor-pointer group" onClick={() => setActiveStep(i)}>
@@ -596,11 +590,11 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-4">Everything You Need</h2>
-            <p className="text-slate-600 font-medium max-w-xl mx-auto">From AI-driven insights to seamless multi-currency support, we&apos;ve thought of everything to help you conquer your finances.</p>
+            <p className="text-slate-600 font-medium max-w-xl mx-auto">From reviewable imports to multi-currency dashboards, Fenix keeps the main finance workflows in one inspectable product.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: Target, title: 'OCR Receipt Scanning', desc: 'Instantly scan and extract data from receipts with our machine learning core.', mockup: (
+              { icon: Target, title: 'OCR Receipt Scanning', desc: 'Extract receipt and screenshot details for review before importing them into your finance history.', mockup: (
                 <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex items-center justify-center p-4">
                   <div className="bg-white/80 backdrop-blur-sm rounded-xl shadow-sm border border-slate-100 p-4 w-3/4 max-w-[180px]">
                     <div className="w-16 h-3 bg-slate-200 rounded mb-4" />
@@ -611,14 +605,14 @@ export default function LandingPage() {
                   </div>
                 </div>
               )},
-              { icon: Activity, title: 'AI Predictions', desc: 'Forecast your next three months of spending based on historical algorithm models.', mockup: (
+              { icon: Activity, title: 'AI Predictions', desc: 'Explore forecast views built from your recorded income, spending and category history.', mockup: (
                 <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex items-end justify-center p-4 pb-0 gap-2 overflow-hidden">
                   {[40, 55, 45, 75, 60, 90].map((h, j) => (
                     <div key={j} className={`w-8 rounded-t-xl ${j > 3 ? 'bg-amber-300' : 'bg-amber-100'}`} style={{ height: `${h}%` }} />
                   ))}
                 </div>
               )},
-              { icon: BookOpen, title: 'Multi-Currency', desc: 'Seamlessly transition between global currencies with live real-time conversion rates.', mockup: (
+              { icon: BookOpen, title: 'Multi-Currency', desc: 'Track accounts and transactions across currencies, with exchange-rate conversion when a provider is configured.', mockup: (
                 <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex flex-col items-center justify-center gap-2 p-4">
                   <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-3 w-4/5 flex justify-between items-center relative z-10">
                     <div className="flex items-center gap-2"><div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-[10px] font-bold text-blue-600">US</div><div className="w-10 h-2.5 bg-slate-200 rounded"/></div>
@@ -631,7 +625,7 @@ export default function LandingPage() {
                   </div>
                 </div>
               )},
-              { icon: Bell, title: 'Smart Alerts', desc: 'Get pinged before you overdraw or when a subscription unexpectedly renews.', mockup: (
+              { icon: Bell, title: 'Smart Alerts', desc: 'Use reminders and recurring-transaction workflows to keep upcoming payments visible.', mockup: (
                 <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex flex-col items-center justify-center p-4 pb-8 relative">
                    <div className="absolute top-4 left-1/2 -translate-x-1/2 w-4/5 bg-white/50 backdrop-blur-sm rounded-2xl shadow-sm border border-slate-100/50 p-4 opacity-50 scale-95" />
                    <div className="bg-white rounded-2xl shadow-lg border border-red-50 p-4 w-4/5 flex gap-4 items-start transform z-10">
@@ -646,7 +640,7 @@ export default function LandingPage() {
                   </div>
                 </div>
               )},
-              { icon: CheckCircle, title: 'Automated Budgets', desc: 'Rules-based budgeting categorizes transactions so you do not have to touch a thing.', mockup: (
+              { icon: CheckCircle, title: 'Automated Budgets', desc: 'Organise spending with categories, budgets and goals, then review anything the import flow is unsure about.', mockup: (
                  <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex flex-col items-center justify-center p-4 gap-4">
                    <div className="w-4/5 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
                       <div className="flex justify-between mb-2"><div className="w-16 h-2.5 bg-slate-300 rounded"/><div className="w-10 h-2.5 bg-slate-800 rounded"/></div>
@@ -658,7 +652,7 @@ export default function LandingPage() {
                    </div>
                  </div>
               )},
-              { icon: CreditCard, title: 'Bank Syncing', desc: 'Secure connection via Plaid interfaces with over 11,000 global financial institutions.', mockup: (
+              { icon: CreditCard, title: 'Statement Imports', desc: 'Import financial records from files and screenshots instead of entering every transaction manually.', mockup: (
                 <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex items-center justify-center relative p-6">
                   <div className="relative w-4/5 bg-white rounded-2xl shadow-sm border border-slate-100 p-4 flex justify-between items-center z-10 -ml-6">
                      <div className="flex gap-3 items-center">
@@ -674,7 +668,7 @@ export default function LandingPage() {
                   </div>
                 </div>
               )},
-              { icon: ArrowUpRight, title: 'Live Transactions', desc: 'Watch your money flow seamlessly with real-time categorizations and dynamic tracking.', mockup: (
+              { icon: ArrowUpRight, title: 'Live Transactions', desc: 'Review recent activity, search transactions and follow income and spending by account and category.', mockup: (
                 <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex flex-col items-center justify-center relative overflow-hidden p-6">
                   <motion.div animate={{ y: [0, -60] }} transition={{ repeat: Infinity, duration: 3, ease: 'linear' }} className="flex flex-col gap-3 w-4/5">
                     <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-3 flex justify-between items-center">
@@ -697,7 +691,7 @@ export default function LandingPage() {
                   <div className="absolute inset-0 bg-gradient-to-b from-[#fcfaf6] via-transparent to-[#fcfaf6] pointer-events-none" />
                 </div>
               )},
-              { icon: Eye, title: 'Bank-Grade Security', desc: 'Your financial data is encrypted and protected with industry-leading safety protocols.', mockup: (
+              { icon: Eye, title: 'Account Protection', desc: 'Clerk authentication protects account-backed routes, and each user’s finance records are scoped to their account.', mockup: (
                 <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex items-center justify-center relative p-6">
                   <motion.div animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }} transition={{ repeat: Infinity, duration: 2.5 }} className="absolute w-24 h-24 bg-emerald-300 rounded-full blur-xl" />
                   <div className="w-16 h-12 bg-slate-800 rounded-b-xl rounded-t-sm relative flex items-center justify-center z-10 shadow-xl border-b-4 border-slate-900 mt-6">
@@ -706,7 +700,7 @@ export default function LandingPage() {
                   </div>
                 </div>
               )},
-              { icon: Target, title: 'Cashback Insights', desc: 'Discover exactly where you could be earning money back on your daily spendings.', mockup: (
+              { icon: Target, title: 'Investment Tracking', desc: 'Track holdings and investment transactions alongside everyday accounts, budgets and goals.', mockup: (
                 <div className="w-full h-full bg-gradient-to-br from-[#f8f5ed] to-[#fcfaf6] flex flex-col items-center justify-center relative p-6 gap-2">
                   <motion.div animate={{ y: [-10, 30], opacity: [1, 0] }} transition={{ repeat: Infinity, duration: 1.5, ease: 'easeIn' }} className="w-12 h-12 bg-amber-400 rounded-full shadow-[0_8px_16px_rgba(251,191,36,0.4)] border-4 border-amber-300 flex items-center justify-center text-amber-900 font-black text-lg z-20">
                     $
@@ -734,48 +728,30 @@ export default function LandingPage() {
         </div>
       </motion.section>
 
-      {/* ── TESTIMONIALS ── */}
+      {/* ── PRODUCT PRINCIPLES ── */}
       <motion.section className="py-24 px-6 bg-[#fcfaf6]" initial={{opacity:0, y:30}} whileInView={{opacity:1, y:0}} viewport={{once:true}} transition={{duration:0.6}}>
         <div className="max-w-6xl mx-auto text-center">
-           <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-4">Community Feedback</h2>
-           <p className="text-slate-600 font-medium mb-16 max-w-md mx-auto">See how other professionals and individuals are scaling their workflow gracefully using our systems.</p>
-           
-           <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto text-left relative min-h-[300px]">
-             <AnimatePresence mode="popLayout">
-               {[0, 1, 2].map((offset) => {
-                 const t = TESTIMONIALS[(activeTestimonial + offset) % TESTIMONIALS.length]
-                 return (
-                   <motion.div 
-                     key={t.name + activeTestimonial + offset}
-                     initial={{ opacity: 0, scale: 0.95 }}
-                     animate={{ opacity: 1, scale: 1 }}
-                     exit={{ opacity: 0, scale: 0.95 }}
-                     transition={{ duration: 0.4 }}
-                     className="bg-gradient-to-b from-white to-[#fff9f0] p-8 rounded-3xl border border-[#faeccc] hover:-translate-y-1 transition-transform relative hover:shadow-xl shadow-sm h-full"
-                   >
-                     <div className="flex items-center gap-3 mb-6">
-                       <Image src={t.img} alt={t.name} width={40} height={40} className="rounded-full border-2 border-white shadow-sm" />
-                       <div>
-                         <h4 className="font-bold text-sm text-slate-900">{t.name}</h4>
-                         <p className="text-[10px] uppercase tracking-wider font-bold text-amber-500">{t.role}</p>
-                       </div>
-                     </div>
-                     <p className="text-sm font-medium text-slate-600 leading-relaxed mb-6">&quot;{t.text}&quot;</p>
-                     <div className="flex gap-1 text-amber-400 text-sm">★★★★★</div>
-                   </motion.div>
-                 )
-               })}
-             </AnimatePresence>
-           </div>
-
-           <div className="flex justify-center gap-2 mt-12 relative z-10">
-             <button onClick={prevTestimonial} className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-50 transition-colors shadow-sm text-slate-400 outline-none">
-               <ChevronRight className="w-5 h-5 rotate-180" />
-             </button>
-             <button onClick={nextTestimonial} className="w-10 h-10 rounded-full bg-amber-400 flex items-center justify-center hover:bg-amber-500 transition-colors shadow-sm text-slate-900 outline-none">
-               <ChevronRight className="w-5 h-5" />
-             </button>
-           </div>
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-4">Built for a Clear Demo</h2>
+          <p className="text-slate-600 font-medium mb-16 max-w-2xl mx-auto">
+            No invented testimonials or hidden setup. Explore the sample-data experience first, then connect
+            authentication and a database when you are ready to use account-backed data.
+          </p>
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto text-left">
+            {[
+              { title: 'Sample data is labelled', text: 'The public demo uses fictional transactions, local state and a reset button. It never presents sample figures as real user results.' },
+              { title: 'Imports stay reviewable', text: 'OCR and import flows are designed around confidence, duplicate checks and human review instead of silently trusting extracted data.' },
+              { title: 'Architecture is inspectable', text: 'The repository documents the Next.js app, PostgreSQL schema, Clerk authentication and Python data-processing services.' },
+            ].map((item) => (
+              <article key={item.title} className="rounded-3xl border border-[#faeccc] bg-gradient-to-b from-white to-[#fff9f0] p-8 shadow-sm">
+                <CheckCircle className="mb-6 h-8 w-8 text-amber-500" />
+                <h3 className="mb-3 text-lg font-black text-slate-900">{item.title}</h3>
+                <p className="text-sm font-medium leading-relaxed text-slate-600">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <Link href="/demo" className="mt-12 inline-flex items-center gap-2 rounded-full bg-slate-950 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-slate-800">
+            Open the interactive demo <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </motion.section>
 
@@ -795,20 +771,17 @@ export default function LandingPage() {
           <div className="relative z-10 py-24 px-6 text-center">
             <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-6 drop-shadow-md">Manage Your Money</h2>
             <p className="text-slate-800 font-bold mb-10 max-w-md mx-auto text-sm md:text-base drop-shadow-sm leading-relaxed">
-              We participate in your financial journey with Fenix, budget and grow your money constantly.
+              Start with the labelled sample-data demo. Connect Clerk and PostgreSQL when you want persistent, account-backed finance tracking.
             </p>
-            <div className="max-w-md mx-auto relative group">
-               <div className="absolute inset-0 bg-white/20 blur-xl rounded-full transition-opacity group-hover:opacity-100 opacity-0" />
-               <div className="relative flex items-center bg-white/40 backdrop-blur-md p-1.5 rounded-full border border-white/60 shadow-xl overflow-hidden">
-                 <input 
-                   type="email" 
-                   placeholder="Enter your email" 
-                   className="flex-grow bg-transparent px-6 py-3 text-sm font-bold text-slate-900 placeholder:text-slate-600 focus:outline-none placeholder:font-semibold"
-                 />
-                 <button className="bg-amber-400 hover:bg-amber-500 text-slate-900 px-6 py-3 rounded-full text-sm font-bold shadow-md transition-colors flex items-center gap-2">
-                   Send <ArrowRight className="w-4 h-4" />
-                 </button>
-               </div>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href="/demo" className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-7 py-3.5 text-sm font-black text-slate-950 shadow-lg transition hover:bg-amber-500">
+                Try the demo <ArrowRight className="h-4 w-4" />
+              </Link>
+              {isClerkConfigured && (
+                <Link href="/signup" className="inline-flex items-center gap-2 rounded-full bg-white/80 px-7 py-3.5 text-sm font-black text-slate-900 shadow-sm transition hover:bg-white">
+                  Create account
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -837,30 +810,25 @@ export default function LandingPage() {
             <div>
                <h4 className="font-bold text-slate-900 mb-6 text-sm">Other Links</h4>
                <ul className="space-y-4 text-xs font-semibold text-slate-500">
-                 <li><Link href="#" className="hover:text-amber-500 transition-colors">Blog</Link></li>
-                 <li><Link href="#" className="hover:text-amber-500 transition-colors">Case Study</Link></li>
-                 <li><Link href="#" className="hover:text-amber-500 transition-colors">FAQ</Link></li>
+                 <li><Link href="/demo" className="hover:text-amber-500 transition-colors">Sample Demo</Link></li>
+                 <li><a href="https://github.com/CosmoGenisis/fenix" className="hover:text-amber-500 transition-colors">GitHub Repository</a></li>
+                 <li><a href="https://github.com/CosmoGenisis/fenix#local-setup" className="hover:text-amber-500 transition-colors">Setup Guide</a></li>
                </ul>
             </div>
             <div>
                <h4 className="font-bold text-slate-900 mb-6 text-sm">Info</h4>
                <ul className="space-y-4 text-xs font-semibold text-slate-500">
-                 <li><Link href="/terms" className="hover:text-amber-500 transition-colors">Terms and Condition</Link></li>
-                 <li><Link href="/privacy" className="hover:text-amber-500 transition-colors">Privacy Policy</Link></li>
-                 <li><Link href="/contact" className="hover:text-amber-500 transition-colors">Support</Link></li>
+                 <li><Link href="/demo" className="hover:text-amber-500 transition-colors">Demo Data Notice</Link></li>
+                 <li><a href="https://github.com/CosmoGenisis/fenix/blob/main/SYSTEM.md" className="hover:text-amber-500 transition-colors">System Design</a></li>
+                 <li><a href="https://github.com/CosmoGenisis/fenix/issues" className="hover:text-amber-500 transition-colors">Report an Issue</a></li>
                </ul>
             </div>
           </div>
         </div>
         
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center pt-8 border-t border-slate-200/60 gap-4">
-          <p className="text-xs font-medium text-slate-500">Copyright © 2024 Fenix Inc. All rights reserved.</p>
-          <div className="flex items-center gap-4 text-slate-400">
-            <Link href="#" className="hover:text-amber-500 transition-colors"><Instagram className="w-4 h-4" /></Link>
-            <Link href="#" className="hover:text-amber-500 transition-colors"><Linkedin className="w-4 h-4" /></Link>
-            <Link href="#" className="hover:text-amber-500 transition-colors"><Facebook className="w-4 h-4" /></Link>
-            <Link href="#" className="hover:text-amber-500 transition-colors"><Twitter className="w-4 h-4" /></Link>
-          </div>
+          <p className="text-xs font-medium text-slate-500">Fenix — a personal-finance product project by Abdul Quadir.</p>
+          <a href="https://github.com/CosmoGenisis/fenix" className="text-xs font-bold text-slate-500 hover:text-amber-600">View source on GitHub</a>
         </div>
       </footer>
 

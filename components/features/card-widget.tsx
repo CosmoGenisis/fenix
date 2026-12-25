@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Edit2, Plus, CreditCard, ChevronLeft, ChevronRight, Check } from 'lucide-react'
+import { Edit2, Plus, CreditCard, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -32,8 +32,8 @@ type CardAccount = {
 export function CardWidget({ initialAccounts }: { initialAccounts: CardAccount[] }) {
     const [accounts, setAccounts] = useState<CardAccount[]>(
         initialAccounts.length > 0 ? initialAccounts : [{
-            id: 'mock-1111',
-            name: 'Main Checking',
+            id: 'empty-state',
+            name: 'No account yet',
             color: CARD_THEMES.VISA_SIGNATURE,
             cardImage: 'VISA_SIGNATURE',
             balance: '0',
@@ -46,24 +46,12 @@ export function CardWidget({ initialAccounts }: { initialAccounts: CardAccount[]
     const [isAdding, setIsAdding] = useState(false)
     const [loading, setLoading] = useState(false)
     
-    // For live analyzer preview
-    const [analyzerInput, setAnalyzerInput] = useState('')
 
     const activeCard = accounts[currentIndex] || accounts[0]
 
     const nextCard = () => setCurrentIndex((prev) => (prev + 1) % accounts.length)
     const prevCard = () => setCurrentIndex((prev) => (prev - 1 + accounts.length) % accounts.length)
 
-    // The Magic Analyzer
-    const analyzeCardTheme = (number: string) => {
-        const clean = number.replace(/\D/g, '')
-        if (!clean) return 'DEFAULT'
-        if (clean.startsWith('4')) return 'VISA_SIGNATURE'
-        if (clean.startsWith('5')) return 'MASTERCARD_BLACK'
-        if (clean.startsWith('34') || clean.startsWith('37')) return clean.length > 13 ? 'AMEX_PLATINUM' : 'AMEX_GOLD'
-        if (clean.startsWith('6')) return 'DISCOVER'
-        return 'DEFAULT'
-    }
 
     const handleEditSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -74,11 +62,11 @@ export function CardWidget({ initialAccounts }: { initialAccounts: CardAccount[]
 
         const parsedTheme = activeCard.color
 
-        if (activeCard.id.startsWith('mock')) {
+        if (activeCard.id === 'empty-state') {
             const updated = [...accounts]
             updated[currentIndex] = { ...activeCard, name: newName, cardImage: network }
             setAccounts(updated)
-            toast.success('Card updated!')
+            toast.info('Add an account first; this placeholder is not saved.')
             setIsEditing(false)
             setLoading(false)
             return
@@ -109,10 +97,10 @@ export function CardWidget({ initialAccounts }: { initialAccounts: CardAccount[]
         setLoading(true)
         const form = new FormData(e.currentTarget)
         const newName = form.get('name') as string
-        const cardNumber = form.get('cardNumber') as string
+        const network = form.get('network') as string
         const balance = form.get('balance') as string
 
-        const analyzedThemeKey = analyzeCardTheme(cardNumber)
+        const analyzedThemeKey = network || 'DEFAULT'
         const resultingColorClass = CARD_THEMES[analyzedThemeKey]
 
         const res = await createAccount({
@@ -127,9 +115,8 @@ export function CardWidget({ initialAccounts }: { initialAccounts: CardAccount[]
         if (res.success && res.account) {
             setAccounts([...accounts, res.account as CardAccount])
             setCurrentIndex(accounts.length)
-            toast.success(`${analyzedThemeKey.split('_').join(' ')} added to your wallet!`)
+            toast.success('Account added to your wallet.')
             setIsAdding(false)
-            setAnalyzerInput('')
         } else {
             toast.error(res.error || 'Failed to add card.')
         }
@@ -238,25 +225,19 @@ export function CardWidget({ initialAccounts }: { initialAccounts: CardAccount[]
                                 </DialogTrigger>
                                 <DialogContent className="sm:max-w-[400px]">
                                     <DialogHeader>
-                                        <DialogTitle className="flex items-center gap-2"><CreditCard className="w-5 h-5 text-amber-500"/> Connect New Card</DialogTitle>
+                                        <DialogTitle className="flex items-center gap-2"><CreditCard className="w-5 h-5 text-amber-500"/> Add Account Card</DialogTitle>
                                     </DialogHeader>
                                     <form onSubmit={handleAddSubmit} className="space-y-6 pt-4">
                                         <div className="space-y-2">
-                                            <Label>Full Card Number <span className="text-xs text-slate-400 font-normal">(Triggers Analyzer)</span></Label>
-                                            <Input 
-                                                name="cardNumber" 
-                                                required 
-                                                type="text"
-                                                maxLength={16}
-                                                placeholder="e.g. 4000 1234 5678 9010" 
-                                                value={analyzerInput}
-                                                onChange={(e) => setAnalyzerInput(e.target.value)}
-                                            />
-                                            {analyzerInput.length > 0 && (
-                                                <p className="text-xs font-semibold text-emerald-600 flex items-center gap-1 mt-1">
-                                                    <Check className="w-3 h-3" /> Analyzer Detected: {analyzeCardTheme(analyzerInput).split('_').join(' ')}
-                                                </p>
-                                            )}
+                                            <Label>Card Network</Label>
+                                            <select name="network" defaultValue="DEFAULT" className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-md text-sm">
+                                                <option value="DEFAULT">Generic</option>
+                                                <option value="VISA_SIGNATURE">Visa</option>
+                                                <option value="MASTERCARD_BLACK">Mastercard</option>
+                                                <option value="AMEX_PLATINUM">American Express</option>
+                                                <option value="DISCOVER">Discover</option>
+                                            </select>
+                                            <p className="text-xs text-slate-500">Fenix does not ask for or store your full card number.</p>
                                         </div>
                                         <div className="space-y-2">
                                             <Label>Card Nickname</Label>
@@ -267,7 +248,7 @@ export function CardWidget({ initialAccounts }: { initialAccounts: CardAccount[]
                                             <Input name="balance" required type="number" step="0.01" placeholder="0.00" />
                                         </div>
                                         <Button type="submit" disabled={loading} className="w-full">
-                                            {loading ? 'Validating...' : 'Add to Wallet'}
+                                            {loading ? 'Adding...' : 'Add to Wallet'}
                                         </Button>
                                     </form>
                                 </DialogContent>
