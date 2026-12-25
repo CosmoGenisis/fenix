@@ -1,52 +1,79 @@
 # Fenix
 
-A smart, multi-currency personal finance manager with OCR receipt scanning, investment tracking, and AI-assisted budgeting.
+Fenix is an AI-assisted personal finance manager for tracking multi-currency transactions, planning budgets, monitoring investments, scanning receipts and understanding spending patterns.
 
-## Overview
+## Features
 
-- Next.js frontend with Supabase/PostgreSQL integration
-- Python FastAPI backend for advanced data ingestion and normalization
-- OCR, AI insights, and transaction categorization workflows
-- Drizzle ORM migrations and seed tooling for database setup
+- Transaction, account, category and history management
+- Budget goals and financial comparison views
+- Investment portfolio tracking
+- Multi-currency support and currency conversion workflows
+- OCR receipt and document processing
+- AI assistant, predictions and transaction categorisation workflows
+- Data import, source management and audit-oriented processing layers
+- Authentication and protected dashboard routes
+
+## Architecture
+
+Fenix combines a Next.js product application with database and Python services:
+
+- **Frontend and API:** Next.js, React and TypeScript
+- **Database:** PostgreSQL through Supabase, modelled with Drizzle ORM
+- **Authentication:** Clerk
+- **Visualisation:** Recharts dashboards and financial summaries
+- **AI and OCR:** Google Generative AI and Tesseract.js integrations
+- **Data services:** Python/FastAPI services for ingestion, cleaning, schema handling, normalisation, categorisation, comparison, audit and AI processing
+
+The detailed design is documented in [`SYSTEM.md`](SYSTEM.md), and the repository layout is described in [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md).
+
+## Tech stack
+
+TypeScript, React, Next.js, Tailwind CSS, shadcn/ui, Radix UI, Supabase, PostgreSQL, Drizzle ORM, Clerk, Recharts, Zod, Python and FastAPI.
 
 ## Local setup
 
-1. Install Node dependencies
+Install the Node dependencies:
 
 ```bash
 npm install
 ```
 
-2. Create `.env.local` from `.env.example`
+Create `.env.local` from `.env.example`, then add the required Supabase, Clerk and AI-service values. Never commit real credentials.
 
-```bash
-copy .env.example .env.local
-```
-
-3. Install backend Python dependencies
+Install the Python backend dependencies:
 
 ```bash
 cd backend
 python -m venv venv
+# Windows
 venv\Scripts\activate
+# macOS/Linux
+source venv/bin/activate
 pip install -r requirements.txt
 cd ..
 ```
 
-4. Run development server
+Run the development server:
 
 ```bash
 npm run dev
 ```
 
-## Build
+Useful checks:
 
 ```bash
+npm run lint
 npm run build
 ```
 
-## Notes
+Database commands are available through Drizzle:
 
-- The current repository is configured for Vercel deployment via `netlify.json`.
-- Example environment files were added for root and backend configuration.
-- Use `npm run lint` and `npm run lint:fix` to check and fix code issues.
+```bash
+npm run db:generate
+npm run db:migrate
+npm run db:studio
+```
+
+## Project status
+
+Fenix is an actively developed product project. Screenshots and a public demo link will be added when the hosted version is ready to share.
